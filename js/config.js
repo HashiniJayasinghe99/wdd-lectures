@@ -35,6 +35,8 @@ export const POINTS = {
 // Item "type" must be one of: "read", "activity", "quiz".
 // A quiz item also needs "questions" (how many questions it has).
 // Item ids use only letters, numbers and underscores (Firebase safe).
+// An item can have its own "points" (for example bonus activities worth 20).
+// If "points" is left out, the value from POINTS above is used.
 // ---------------------------------------------------------------
 
 export const LEARNING_OUTCOMES = [
@@ -151,6 +153,32 @@ export const LEARNING_OUTCOMES = [
           { id: "a_events",     title: "Activity 3: Respond to events",       type: "activity" },
           { id: "a_counter",    title: "Activity 4: Click counter",           type: "activity" },
           { id: "quiz",         title: "Session 05 quiz",                     type: "quiz", questions: 10 },
+        ],
+      },
+      {
+        id: "s06",
+        session: "Session 06",
+        title: "Project Lab: Build and Publish a Website",
+        summary:
+          "Build a complete multi-page website with HTML, CSS and JavaScript in VS Code, using a " +
+          "professional folder structure. Tick off each milestone to earn marks, then publish it on " +
+          "GitHub Pages and connect Firebase for bonus points.",
+        page: "lectures/lo3/session-06.html",
+        items: [
+          { id: "r_brief",     title: "The project brief",                          type: "read" },
+          { id: "r_structure", title: "Folder structure and naming",                type: "read" },
+          { id: "a_setup",     title: "Milestone 1: Set up your project",           type: "activity" },
+          { id: "r_practice",  title: "Professional practices",                     type: "read" },
+          { id: "a_html",      title: "Milestone 2: Build the pages (HTML)",        type: "activity" },
+          { id: "a_css",       title: "Milestone 3: Style the site (CSS)",          type: "activity" },
+          { id: "r_js",        title: "Adding JavaScript to the project",           type: "read" },
+          { id: "a_js",        title: "Milestone 4: Add interactivity (JavaScript)", type: "activity" },
+          { id: "a_quality",   title: "Milestone 5: Test and polish",               type: "activity" },
+          { id: "r_github",    title: "Publish with GitHub Pages",                  type: "read" },
+          { id: "a_github",    title: "Bonus 1: Go live on GitHub Pages",           type: "activity", points: 20 },
+          { id: "r_firebase",  title: "Connect Firebase",                           type: "read" },
+          { id: "a_firebase",  title: "Bonus 2: Save form data in Firebase",        type: "activity", points: 20 },
+          { id: "quiz",        title: "Session 06 quiz",                            type: "quiz", questions: 8 },
         ],
       },
     ],

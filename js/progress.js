@@ -67,7 +67,8 @@ export function calculatePoints(student) {
       if (item.type === "quiz") {
         points += (student.scores[key] || 0) * POINTS.quizQuestion;
       } else if (student.completed[key]) {
-        points += POINTS[item.type];
+        // A lecture item can set its own points (bonus tasks); otherwise use the default for its type.
+        points += item.points ?? POINTS[item.type];
       }
     }
   }

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 06 | Web Design &amp; Development</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<!-- data-root tells the shared code how to get back to the site's main folder -->
+<body data-root="../../" data-page="lecture">
+
+  <header id="site-header" class="site-header"></header>
+
+  <div class="container lecture-layout">
+
+    <!-- Filled in by js/lecture.js: progress wheel + contents list -->
+    <aside class="lecture-sidebar" id="lecture-sidebar" aria-label="Lecture contents"></aside>
+
+    <main class="lecture-main">
+      <div id="signin-banner"></div>
+
+      <!-- ============================================================
+           OVERVIEW (not tracked for progress)
+           ============================================================ -->
+      <section class="card lecture-hero" id="overview" data-toc="Overview">
+        <p class="eyebrow">LO3 &middot; Session 06 &middot; Project lab</p>
+        <h1>Build and Publish a Website</h1>
+        <p class="muted">Web Design &amp; Development (Y/618/7419) &middot; Hashini Jayasinghe</p>
+
+        <h3>Learning outcomes of the module</h3>
+        <ul class="lo-list">
+          <li>LO1 Explain server technologies and management services associated with hosting and managing websites</li>
+          <li>LO2 Categorise website technologies, tools and software used to develop websites</li>
+          <li class="focus">LO3 Utilise website technologies, tools and techniques with good design principles to create a multipage website &larr; this session</li>
+          <li>LO4 Create and use a Test Plan to review the performance and design of a multipage website</li>
+        </ul>
+
+        <h3>What you will do</h3>
+        <ul class="lo-list">
+          <li>Build a complete multi-page website with HTML, CSS and JavaScript, on your own, in VS Code</li>
+          <li>Organise it in a professional folder structure and follow professional practices</li>
+          <li>Tick off each milestone to earn marks</li>
+          <li><strong>Bonus:</strong> publish it on GitHub Pages and connect it to Firebase</li>
+        </ul>
+
+        <h3>How this lecture works</h3>
+        <p>Move through the lecture one step at a time with the <strong>Previous</strong> and <strong>Next</strong> buttons
+          (or the left and right arrow keys). This session is different: the <strong>activities are milestones of one big project</strong>,
+          and you do the work in <strong>VS Code on your own computer</strong>, not in this page.</p>
+        <div class="type-guide">
+          <div class="g-read"><span class="type-tag type-read">Theory</span><p>Guidance for the next milestone. Stay a few seconds to earn <strong>2 points</strong>.</p></div>
+          <div class="g-activity"><span class="type-tag type-activity">Activity</span><p>A milestone. Tick every box, then press <strong>Mark task as done</strong>. Milestones are worth <strong>10 points</strong>, bonus tasks <strong>20 points</strong>.</p></div>
+          <div class="g-quiz"><span class="type-tag type-quiz">Quiz</span><p>Test yourself. Each correct answer earns <strong>5 points</strong>.</p></div>
+        </div>
+        <p class="muted">Sign in so your points and progress wheel are saved. Only tick a box when it is really true: your lecturer may check your project.</p>
+      </section>
+
+      <!-- ============================================================
+           1. THE PROJECT BRIEF
+           ============================================================ -->
+      <section class="card" id="brief" data-toc="1. The project brief" data-item="r_brief" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>The project brief</h2>
+        <p>You will plan and build <strong>your own website</strong>. You choose the topic. Choose something you can write real content for.</p>
+
+        <div class="grid grid-2">
+          <div class="idea"><h3>Small business</h3><p>A bakery, a tuition centre, a travel agency, a gym.</p></div>
+          <div class="idea"><h3>Club or event</h3><p>A university society, a charity drive, a music festival.</p></div>
+          <div class="idea"><h3>Personal portfolio</h3><p>Your skills, projects and a way to contact you.</p></div>
+          <div class="idea"><h3>Something you love</h3><p>A guide to a hobby, a sport, a place or a recipe collection.</p></div>
+        </div>
+
+        <h3>Minimum requirements</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Area</th><th>What your site must have</th></tr></thead>
+            <tbody>
+              <tr><td>Pages</td><td>At least <strong>3 pages</strong>: Home, one content page (About, Services, Menu...) and Contact</td></tr>
+              <tr><td>HTML</td><td>Semantic structure, shared header, navigation and footer, a form with labels, images with <code>alt</code> text</td></tr>
+              <tr><td>CSS</td><td>One external stylesheet, CSS variables, Flexbox and Grid, responsive down to a phone screen</td></tr>
+              <tr><td>JavaScript</td><td>A mobile menu, form validation and one extra feature of your choice</td></tr>
+              <tr><td>Quality</td><td>Valid HTML and CSS, keyboard friendly, readable, no broken links</td></tr>
+              <tr><td>Bonus</td><td>Published on GitHub Pages, and a form that saves data in Firebase</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-tip">
+          <strong>Work in small steps</strong>
+          <p>Do not try to build everything at once. Finish one milestone, test it, save it, and only then start the next.
+            That is how professional developers work, and it is good preparation for your assignment.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           2. FOLDER STRUCTURE
+           ============================================================ -->
+      <section class="card" id="structure" data-toc="2. Folder structure and naming" data-item="r_structure" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Folder structure and naming</h2>
+        <p>A tidy project is easier to build, fix and share. Use this structure:</p>
+
+<pre class="code"><code>my-website/
+├── index.html            the home page (must be called index.html)
+├── about.html
+├── contact.html
+├── css/
+│   └── style.css         all the styling
+├── js/
+│   └── main.js           all the JavaScript
+├── images/
+│   └── logo.svg          pictures and icons
+├── README.md             what the project is and how to run it
+└── .gitignore            files Git should ignore</code></pre>
+
+        <h3>Naming rules</h3>
+        <ul>
+          <li>Use <strong>lowercase</strong> letters, and <strong>hyphens</strong> instead of spaces: <code>our-menu.html</code>, not <code>Our Menu.html</code>.</li>
+          <li>Give files <strong>descriptive</strong> names: <code>hero-banner.jpg</code>, not <code>img1.jpg</code>.</li>
+          <li>Your home page must be called exactly <code>index.html</code>. Web servers open it automatically.</li>
+          <li>Use <strong>relative paths</strong> to link files: <code>css/style.css</code>, not <code>C:\Users\Nimal\...</code>.</li>
+        </ul>
+
+        <div class="callout callout-note">
+          <strong>Why lowercase matters</strong>
+          <p>Your computer may not care about <code>Logo.PNG</code> versus <code>logo.png</code>, but real web servers (including GitHub Pages) do.
+            A wrong capital letter is the most common reason for a picture that works on your laptop and breaks online.</p>
+        </div>
+
+        <h3>Tools to set up in VS Code</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Live Server</strong> extension</td><td>Opens your site in the browser and refreshes it every time you save. Right-click <code>index.html</code> and choose <em>Open with Live Server</em></td></tr>
+              <tr><td><strong>Prettier</strong> extension</td><td>Formats your code with neat, consistent indentation</td></tr>
+              <tr><td><strong>Git</strong></td><td>Records the history of your project so you can go back and share it</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Open the <em>folder</em> in VS Code (<strong>File &rarr; Open Folder</strong>), not a single file, so you can see the whole project in the Explorer.</p>
+      </section>
+
+      <!-- ============================================================
+           MILESTONE 1: SET UP
+           ============================================================ -->
+      <section class="card" id="act-setup" data-toc="Milestone 1: Set up" data-item="a_setup" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Milestone 1</span><span class="type-hint">Do it on your computer</span><span class="points-tag">+10 points</span></div>
+        <h2>Set up your project</h2>
+        <p>Create the folder structure on your own computer and make your first Git commit.</p>
+
+        <h3>Git in three commands</h3>
+        <p>Open the VS Code terminal (<strong>Terminal &rarr; New Terminal</strong>) inside your project folder and type:</p>
+<pre class="code"><code>git init
+git add .
+git commit -m "Initial commit: project structure"</code></pre>
+        <ul>
+          <li><code>git init</code> starts tracking the folder.</li>
+          <li><code>git add .</code> chooses all the changed files for the next save point.</li>
+          <li><code>git commit -m "..."</code> saves a snapshot with a short message that says what you did.</li>
+        </ul>
+        <p class="muted">If Git says it does not know who you are, run <code>git config --global user.name "Your Name"</code> and
+          <code>git config --global user.email "you@example.com"</code> once, then try the commit again.</p>
+
+        <div class="task-checklist" data-activity="a_setup">
+          <label><input type="checkbox"> I chose my topic and wrote a short description of the site in <code>README.md</code></label>
+          <label><input type="checkbox"> My project folder has a lowercase, hyphenated name</label>
+          <label><input type="checkbox"> It contains the folders <code>css</code>, <code>js</code> and <code>images</code></label>
+          <label><input type="checkbox"> It contains <code>index.html</code>, <code>css/style.css</code>, <code>js/main.js</code> and <code>README.md</code></label>
+          <label><input type="checkbox"> I opened the project <em>folder</em> in VS Code and ran <code>index.html</code> with Live Server</label>
+          <label><input type="checkbox"> I installed Prettier and my code is formatted</label>
+          <label><input type="checkbox"> I made my first Git commit</label>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-success task-done">Mark task as done</button>
+            <span class="lab-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           3. PROFESSIONAL PRACTICES
+           ============================================================ -->
+      <section class="card" id="practice" data-toc="3. Professional practices" data-item="r_practice" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Professional practices</h2>
+        <p>Working code is not enough. Professional code is also <strong>readable</strong>, <strong>consistent</strong> and <strong>accessible</strong>.
+          Follow these rules in every file.</p>
+
+        <div class="grid grid-2">
+          <div class="idea"><h3>HTML</h3>
+            <p>One <code>h1</code> per page. Use <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>footer</code>.
+              Every image has <code>alt</code>. Every input has a <code>label</code>. Each page has its own <code>title</code>. Indent nested tags.</p></div>
+          <div class="idea"><h3>CSS</h3>
+            <p>One external file. No inline styles. Put colours and fonts in variables. Use meaningful class names such as
+              <code>.hero</code> and <code>.btn-primary</code>. Group rules by section and comment each group.</p></div>
+          <div class="idea"><h3>JavaScript</h3>
+            <p>Keep it in a <code>.js</code> file. Use <code>const</code> and <code>let</code>. Name things clearly. Keep each function small.
+              Explain tricky lines with comments.</p></div>
+          <div class="idea"><h3>Git</h3>
+            <p>Commit often, in small steps, with clear messages such as <code>Add contact page</code> or <code>Style the header</code>.
+              Never write <code>stuff</code> or <code>final2</code>.</p></div>
+        </div>
+
+        <h3>A starting template for every page</h3>
+<pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="One sentence about this page."&gt;
+  &lt;title&gt;Page name | Site name&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;script src="js/main.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- ===== HEADER ===== --&gt;
+  &lt;header&gt;
+    &lt;nav aria-label="Main navigation"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="index.html" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="about.html"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="contact.html"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;!-- ===== MAIN CONTENT ===== --&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Page heading&lt;/h1&gt;
+  &lt;/main&gt;
+
+  &lt;!-- ===== FOOTER ===== --&gt;
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; &lt;span id="year"&gt;2026&lt;/span&gt; Your site name&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div class="callout callout-tip">
+          <strong>What does defer do?</strong>
+          <p><code>defer</code> tells the browser to download the script straight away but run it only <em>after</em> the page has loaded.
+            That means your JavaScript can safely find elements anywhere on the page.</p>
+        </div>
+
+        <h3>A starting point for the CSS</h3>
+<pre class="code"><code>/* ---------- 1. VARIABLES ---------- */
+:root {
+  --primary: #2563eb;
+  --text: #1f2937;
+  --background: #ffffff;
+  --font-body: system-ui, Arial, sans-serif;
+}
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--background);
+}</code></pre>
+        <p class="muted">Choose your own colours and fonts. Do not copy this blue for every project: your site should have its own identity.</p>
+      </section>
+
+      <!-- ============================================================
+           MILESTONE 2: HTML
+           ============================================================ -->
+      <section class="card" id="act-html" data-toc="Milestone 2: Build the pages" data-item="a_html" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Milestone 2</span><span class="type-hint">Do it on your computer</span><span class="points-tag">+10 points</span></div>
+        <h2>Build the pages (HTML)</h2>
+        <p>Write the content and structure of all your pages. Do <strong>not</strong> worry about how they look yet. Build the real content, not "lorem ipsum".</p>
+        <p class="muted">Tip: finish <code>index.html</code> first, check it with Live Server, then copy its header and footer into the other pages and change what is different.</p>
+
+        <div class="task-checklist" data-activity="a_html">
+          <label><input type="checkbox"> My site has at least 3 pages: Home, a content page and Contact</label>
+          <label><input type="checkbox"> Every page has <code>&lt;!DOCTYPE html&gt;</code>, <code>lang</code>, <code>charset</code>, <code>viewport</code>, and its own <code>&lt;title&gt;</code> and description</label>
+          <label><input type="checkbox"> Every page uses <code>header</code>, <code>nav</code>, <code>main</code> and <code>footer</code>, and has exactly one <code>h1</code></label>
+          <label><input type="checkbox"> The navigation links work from every page and the current page has <code>aria-current="page"</code></label>
+          <label><input type="checkbox"> Every image is in <code>images/</code> and has meaningful <code>alt</code> text</label>
+          <label><input type="checkbox"> The contact page has a form with labels linked by <code>for</code> and <code>id</code>, and <code>required</code> fields</label>
+          <label><input type="checkbox"> My code is indented and each section has a comment</label>
+          <label><input type="checkbox"> I made a Git commit such as "Add HTML pages"</label>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-success task-done">Mark task as done</button>
+            <span class="lab-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           MILESTONE 3: CSS
+           ============================================================ -->
+      <section class="card" id="act-css" data-toc="Milestone 3: Style the site" data-item="a_css" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Milestone 3</span><span class="type-hint">Do it on your computer</span><span class="points-tag">+10 points</span></div>
+        <h2>Style the site (CSS)</h2>
+        <p>Give your site a design that is consistent on every page. Work from the top of the page to the bottom: variables, base, header, buttons, sections, footer.
+          Add the responsive rules last.</p>
+
+        <h3>Make the page work on a phone</h3>
+        <p>Add a media query at the <strong>end</strong> of <code>style.css</code> so it can override the earlier rules:</p>
+<pre class="code"><code>@media (max-width: 800px) {
+  /* rules for tablets and phones go here */
+  /* for example: make two columns into one */
+}</code></pre>
+        <p class="muted">To test, open Chrome or Edge, press <strong>F12</strong>, then <strong>Ctrl + Shift + M</strong> (device mode) and try 1366, 820 and 390 pixels wide.</p>
+
+        <div class="task-checklist" data-activity="a_css">
+          <label><input type="checkbox"> One stylesheet, <code>css/style.css</code>, is linked from every page and I used no inline styles</label>
+          <label><input type="checkbox"> My colours and fonts are stored in CSS variables</label>
+          <label><input type="checkbox"> I used Flexbox (for example the header) and Grid (for example a card layout)</label>
+          <label><input type="checkbox"> The site looks good at 1366, 820 and 390 pixels wide with no sideways scrolling</label>
+          <label><input type="checkbox"> Links and buttons have hover and keyboard focus styles</label>
+          <label><input type="checkbox"> Text is easy to read against its background</label>
+          <label><input type="checkbox"> The CSS is grouped into commented sections, and the media query is at the end</label>
+          <label><input type="checkbox"> I made a Git commit such as "Style the site"</label>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-success task-done">Mark task as done</button>
+            <span class="lab-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           4. ADDING JAVASCRIPT
+           ============================================================ -->
+      <section class="card" id="js" data-toc="4. Adding JavaScript" data-item="r_js" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Adding JavaScript to the project</h2>
+        <p>In Session 05 you wrote JavaScript inside the page. In a real project, all JavaScript lives in <code>js/main.js</code>
+          and each page links it with <code>&lt;script src="js/main.js" defer&gt;&lt;/script&gt;</code>.</p>
+        <p>Instead of writing <code>onclick="..."</code> in the HTML, a professional project finds the element in JavaScript and
+          <strong>adds an event listener</strong>:</p>
+
+<pre class="code"><code>const button = document.querySelector("#my-button");   // 1. find the element
+
+button.addEventListener("click", function () {          // 2. listen for a click
+  alert("Hello!");                                      // 3. respond
+});</code></pre>
+
+        <div class="callout callout-note">
+          <strong>Two new tools</strong>
+          <p><code>document.querySelector("#id")</code> finds an element using a CSS selector (<code>#id</code>, <code>.class</code> or <code>tag</code>).
+            <code>addEventListener</code> does the same job as <code>onclick</code>, but keeps your HTML clean.</p>
+        </div>
+
+        <h3>Feature 1: a mobile menu</h3>
+        <p>Add a button to the header, give the menu an <code>id</code>, and toggle a class.</p>
+<pre class="code"><code>&lt;!-- in the HTML header --&gt;
+&lt;button class="menu-toggle" aria-expanded="false" aria-controls="main-nav"&gt;Menu&lt;/button&gt;
+&lt;ul id="main-nav" class="nav-list"&gt; ... &lt;/ul&gt;</code></pre>
+
+<pre class="code"><code>// in js/main.js
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector("#main-nav");
+
+if (menuToggle &amp;&amp; mainNav) {
+  menuToggle.addEventListener("click", function () {
+    const isOpen = mainNav.classList.toggle("open");   // add or remove the class "open"
+    menuToggle.setAttribute("aria-expanded", isOpen);  // tell screen readers
+  });
+}</code></pre>
+
+<pre class="code"><code>/* in css/style.css: hide the button on big screens, hide the menu on small ones */
+.menu-toggle { display: none; }
+
+@media (max-width: 800px) {
+  .menu-toggle { display: block; }
+  .nav-list { display: none; }
+  .nav-list.open { display: block; }
+}</code></pre>
+
+        <h3>Feature 2: form validation</h3>
+        <p>The browser's <code>required</code> and <code>type="email"</code> help, but JavaScript lets you show your <em>own</em> friendly messages.
+          Add <code>&lt;p id="form-message" aria-live="polite"&gt;&lt;/p&gt;</code> under your form, and give the form <code>id="contact-form"</code>.</p>
+
+<pre class="code"><code>const form = document.querySelector("#contact-form");
+const formMessage = document.querySelector("#form-message");
+
+if (form) {
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();                       // stop the page reloading
+
+    const name = form.elements["name"].value.trim();
+    const email = form.elements["email"].value.trim();
+
+    if (name.length &lt; 2) {
+      formMessage.textContent = "Please enter your name.";
+      return;                                     // stop here
+    }
+    if (!email.includes("@")) {
+      formMessage.textContent = "Please enter a valid email address.";
+      return;
+    }
+
+    formMessage.textContent = "Thank you, " + name + "! We will reply soon.";
+    form.reset();                                 // clear the form
+  });
+}</code></pre>
+
+        <div class="callout callout-tip">
+          <strong>What is the if (...) { } ?</strong>
+          <p>An <code>if</code> statement runs its block only when the condition is true. Here it is used in two ways:
+            to check the user's input, and to make sure an element exists before using it. Pages without a form would otherwise show an error.
+            Your <code>name</code> and <code>email</code> inputs must have <code>name="name"</code> and <code>name="email"</code> attributes.</p>
+        </div>
+
+        <h3>Feature 3: your own idea</h3>
+        <p>Pick one more small feature and mention it in your README. A few ideas:</p>
+        <ul>
+          <li>Show the current year in the footer: <code>document.getElementById("year").textContent = new Date().getFullYear();</code></li>
+          <li>A dark-mode button that toggles a class on <code>document.body</code></li>
+          <li>A "back to top" button</li>
+          <li>Filter buttons that show or hide cards</li>
+          <li>A character counter under the message box</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           MILESTONE 4: JAVASCRIPT
+           ============================================================ -->
+      <section class="card" id="act-js" data-toc="Milestone 4: Interactivity" data-item="a_js" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Milestone 4</span><span class="type-hint">Do it on your computer</span><span class="points-tag">+10 points</span></div>
+        <h2>Add interactivity (JavaScript)</h2>
+        <p>Use the patterns from the last step, but write them in your own way and fit them to <em>your</em> site. Test every feature in the browser,
+          and keep the console open (<strong>F12</strong>) to catch errors.</p>
+
+        <div class="task-checklist" data-activity="a_js">
+          <label><input type="checkbox"> All my JavaScript is in <code>js/main.js</code>, linked on every page with <code>defer</code></label>
+          <label><input type="checkbox"> The mobile menu opens and closes, and <code>aria-expanded</code> changes</label>
+          <label><input type="checkbox"> The contact form shows my own validation messages and a thank-you message</label>
+          <label><input type="checkbox"> I added one extra feature and described it in <code>README.md</code></label>
+          <label><input type="checkbox"> I used <code>const</code> and <code>let</code>, clear names and comments (no <code>var</code>)</label>
+          <label><input type="checkbox"> Pages without a form or menu do not show errors in the console</label>
+          <label><input type="checkbox"> I made a Git commit such as "Add JavaScript features"</label>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-success task-done">Mark task as done</button>
+            <span class="lab-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           MILESTONE 5: TEST AND POLISH
+           ============================================================ -->
+      <section class="card" id="act-quality" data-toc="Milestone 5: Test and polish" data-item="a_quality" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Milestone 5</span><span class="type-hint">Do it on your computer</span><span class="points-tag">+10 points</span></div>
+        <h2>Test and polish</h2>
+        <p>Professionals always test before they publish. Use these free tools:</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Check</th><th>Tool</th></tr></thead>
+            <tbody>
+              <tr><td>HTML is valid</td><td>validator.w3.org, using "Validate by direct input"</td></tr>
+              <tr><td>CSS is valid</td><td>jigsaw.w3.org/css-validator</td></tr>
+              <tr><td>Accessibility and performance</td><td>Lighthouse in Chrome DevTools (<strong>F12</strong> &rarr; Lighthouse)</td></tr>
+              <tr><td>Keyboard use</td><td>Press <strong>Tab</strong> through every page. You must see where you are, and reach everything</td></tr>
+              <tr><td>Screen sizes</td><td>DevTools device mode at 1366, 820 and 390 pixels</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="task-checklist" data-activity="a_quality">
+          <label><input type="checkbox"> Every page passes the W3C HTML validator with no errors</label>
+          <label><input type="checkbox"> My CSS passes the CSS validator</label>
+          <label><input type="checkbox"> I ran Lighthouse and my Accessibility score is 90 or more (I wrote the scores in <code>README.md</code>)</label>
+          <label><input type="checkbox"> I used the whole site with the keyboard only</label>
+          <label><input type="checkbox"> I clicked every link and none is broken</label>
+          <label><input type="checkbox"> I tested in two different browsers</label>
+          <label><input type="checkbox"> There is no "lorem ipsum", no unused files and no errors in the console</label>
+          <label><input type="checkbox"> My <code>README.md</code> explains what the site is, how to run it, and which features I built</label>
+          <label><input type="checkbox"> I submitted my project to my lecturer as instructed</label>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-success task-done">Mark task as done</button>
+            <span class="lab-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           5. GITHUB PAGES
+           ============================================================ -->
+      <section class="card" id="github" data-toc="5. Publish with GitHub Pages" data-item="r_github" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Bonus guide</span><span class="points-tag">+2 points</span></div>
+        <h2>Publish with GitHub Pages</h2>
+        <p><strong>GitHub</strong> stores your Git projects online. <strong>GitHub Pages</strong> turns a repository into a live website, for free.
+          This works because your site is <em>static</em>: just HTML, CSS, JavaScript and images.</p>
+
+        <ol class="steps-list">
+          <li><div><strong>Create a GitHub account</strong>Sign up at github.com. Pick a professional username, because it appears in your web address.</div></li>
+          <li><div><strong>Create a new repository</strong>Click <em>New</em>. Name it in lowercase with hyphens, such as <code>my-website</code>. Choose <strong>Public</strong>.
+            Do <strong>not</strong> tick "Add a README", because you already have one.</div></li>
+          <li><div><strong>Connect your project and upload it</strong>In the VS Code terminal, inside your project folder, run the three commands below.</div></li>
+          <li><div><strong>Turn on GitHub Pages</strong>In the repository go to <strong>Settings &rarr; Pages</strong>. Under <em>Build and deployment</em>, set the source to
+            <strong>Deploy from a branch</strong>, choose branch <code>main</code> and folder <code>/ (root)</code>, then <strong>Save</strong>.</div></li>
+          <li><div><strong>Wait, then open your site</strong>After a minute or two the Pages settings show your address. It looks like
+            <code>https://YOUR-USERNAME.github.io/my-website/</code></div></li>
+        </ol>
+
+<pre class="code"><code>git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/my-website.git
+git push -u origin main</code></pre>
+        <p class="muted">Replace <code>YOUR-USERNAME</code> and the repository name with your own. When Git asks you to sign in, follow the browser window, or use the
+          <strong>Source Control</strong> panel in VS Code. GitHub no longer accepts account passwords on the command line.</p>
+
+        <h3>Updating the live site</h3>
+        <p>Every time you improve the site, save a new snapshot and upload it. The live site updates a minute or two later.</p>
+<pre class="code"><code>git add .
+git commit -m "Describe what you changed"
+git push</code></pre>
+
+        <h3>If something goes wrong</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Problem</th><th>Likely cause and fix</th></tr></thead>
+            <tbody>
+              <tr><td>The address shows a 404 page</td><td>The home page must be named <code>index.html</code> and be in the root of the repository, not inside another folder</td></tr>
+              <tr><td>The page has no styling or pictures</td><td>A path has the wrong capital letter, or starts with <code>/</code>. Use paths like <code>css/style.css</code>. Check the console (<strong>F12</strong>)</td></tr>
+              <tr><td>My change does not appear</td><td>Wait a couple of minutes, then hard-refresh with <strong>Ctrl + F5</strong>. Check that you ran <code>git push</code></td></tr>
+              <tr><td>The Pages option is missing</td><td>The repository must be public (on a free account), and you need to be on the Settings tab of that repository</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           BONUS 1: GO LIVE
+           ============================================================ -->
+      <section class="card" id="act-github" data-toc="Bonus 1: Go live" data-item="a_github" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Bonus 1</span><span class="type-hint">Do it on your computer</span><span class="points-tag">+20 points</span></div>
+        <h2>Go live on GitHub Pages</h2>
+        <p>Put your website on the internet and share the link.</p>
+
+        <div class="task-checklist" data-activity="a_github">
+          <label><input type="checkbox"> I have a GitHub account and a public repository for my site</label>
+          <label><input type="checkbox"> My project is pushed to GitHub, with at least 5 commits that have clear messages</label>
+          <label><input type="checkbox"> GitHub Pages is switched on (branch <code>main</code>, folder <code>/ (root)</code>)</label>
+          <label><input type="checkbox"> My live site opens at its <code>github.io</code> address, also on my phone</label>
+          <label><input type="checkbox"> All pages, styles, scripts and images load on the live site, and the console has no 404 errors</label>
+          <label><input type="checkbox"> I added the live link and the repository link to <code>README.md</code></label>
+          <label><input type="checkbox"> I sent both links to my lecturer</label>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-success task-done">Mark task as done</button>
+            <span class="lab-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           6. FIREBASE
+           ============================================================ -->
+      <section class="card" id="firebase" data-toc="6. Connect Firebase" data-item="r_firebase" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Bonus guide</span><span class="points-tag">+2 points</span></div>
+        <h2>Connect Firebase</h2>
+        <p>A static site cannot store data by itself. <strong>Firebase Firestore</strong> is an online database that your JavaScript can talk to directly.
+          In this guide your contact form will <strong>save each message</strong> in Firestore. (This lecture website uses the same idea to store your points.)</p>
+
+        <h3>Part A: Create the database</h3>
+        <ol class="steps-list">
+          <li><div><strong>Create a Firebase project</strong>Go to console.firebase.google.com, sign in with a Google account, click <em>Create a project</em>, and give it a name.</div></li>
+          <li><div><strong>Create a Firestore database</strong>In the left menu choose <strong>Build &rarr; Firestore Database &rarr; Create database</strong>. Pick the location nearest to you and start in <strong>production mode</strong>.</div></li>
+          <li><div><strong>Register a web app</strong>Open <strong>Project settings</strong> (the gear icon). Under <em>Your apps</em> click the web icon <code>&lt;/&gt;</code>, give the app a name and register it.
+            Firebase shows a <code>firebaseConfig</code> object. Keep that page open.</div></li>
+          <li><div><strong>Set the security rules</strong>Open the <strong>Rules</strong> tab of Firestore and replace the rules with the ones below. Press <strong>Publish</strong>.</div></li>
+        </ol>
+
+<pre class="code"><code>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Visitors may ADD a message, but never read, change or delete messages.
+    match /messages/{messageId} {
+      allow create: if request.resource.data.name is string
+                    &amp;&amp; request.resource.data.name.size() &gt; 1
+                    &amp;&amp; request.resource.data.name.size() &lt;= 100
+                    &amp;&amp; request.resource.data.email is string
+                    &amp;&amp; request.resource.data.message is string
+                    &amp;&amp; request.resource.data.message.size() &lt;= 1000;
+      allow read, update, delete: if false;
+    }
+  }
+}</code></pre>
+
+        <div class="callout callout-note">
+          <strong>Are the Firebase keys a secret?</strong>
+          <p>The <code>firebaseConfig</code> values only <em>identify</em> your project, so it is normal for them to be visible in your page. What protects your data
+            is the <strong>security rules</strong> above. Never leave your database in "test mode" or with <code>allow read, write: if true;</code>.
+            Never put a private key or an admin key in your website.</p>
+        </div>
+
+        <h3>Part B: Add the code to your site</h3>
+        <p>Create <code>js/firebase-contact.js</code>. Paste <em>your own</em> values from the Firebase page into <code>firebaseConfig</code>.</p>
+
+<pre class="code"><code>// js/firebase-contact.js
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp,
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// 1. Paste the object that Firebase gave you here
+const firebaseConfig = {
+  apiKey: "PASTE-YOURS",
+  authDomain: "PASTE-YOURS",
+  projectId: "PASTE-YOURS",
+  storageBucket: "PASTE-YOURS",
+  messagingSenderId: "PASTE-YOURS",
+  appId: "PASTE-YOURS",
+};
+
+// 2. Connect to Firebase and to Firestore
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// 3. Save the contact form
+const form = document.querySelector("#contact-form");
+const formMessage = document.querySelector("#form-message");
+
+if (form) {
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const name = form.elements["name"].value.trim();
+    const email = form.elements["email"].value.trim();
+    const message = form.elements["message"].value.trim();
+
+    if (name.length &lt; 2 || !email.includes("@") || message === "") {
+      formMessage.textContent = "Please fill in your name, a valid email and a message.";
+      return;
+    }
+
+    try {
+      await addDoc(collection(db, "messages"), {
+        name: name,
+        email: email,
+        message: message,
+        createdAt: serverTimestamp(),
+      });
+      formMessage.textContent = "Thank you! Your message was sent.";
+      form.reset();
+    } catch (error) {
+      console.error(error);
+      formMessage.textContent = "Sorry, something went wrong. Please try again.";
+    }
+  });
+}</code></pre>
+
+        <p>Then link it <strong>only on <code>contact.html</code></strong>, as a module:</p>
+<pre class="code"><code>&lt;script type="module" src="js/firebase-contact.js"&gt;&lt;/script&gt;</code></pre>
+
+        <div class="callout callout-tip">
+          <strong>Avoid sending twice</strong>
+          <p>Your form now has two submit handlers: one in <code>main.js</code> and one in <code>firebase-contact.js</code>.
+            Delete the <code>if (form) { ... }</code> block for the form from <code>main.js</code>, because the Firebase file now does the validating and the sending.</p>
+        </div>
+
+        <h3>Part C: Test it</h3>
+        <ul>
+          <li>Run the site with <strong>Live Server</strong> (a module script does not work if you open the file by double-clicking).</li>
+          <li>Send a test message, then open <strong>Firestore Database &rarr; Data</strong> in the Firebase console. A <code>messages</code> collection with your message should appear.</li>
+          <li>Press <strong>F12</strong> if nothing happens. A "permission denied" error means the rules do not match your data. A "failed to resolve module" error means a wrong path or you opened the file directly.</li>
+          <li>Push the change to GitHub. Send another message from your <strong>live</strong> site and check it arrives too.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           BONUS 2: FIREBASE
+           ============================================================ -->
+      <section class="card" id="act-firebase" data-toc="Bonus 2: Save form data" data-item="a_firebase" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Bonus 2</span><span class="type-hint">Do it on your computer</span><span class="points-tag">+20 points</span></div>
+        <h2>Save form data in Firebase</h2>
+        <p>Connect your contact form to your own Firestore database.</p>
+
+        <div class="task-checklist" data-activity="a_firebase">
+          <label><input type="checkbox"> I created a Firebase project and a Firestore database</label>
+          <label><input type="checkbox"> I registered a web app and pasted <em>my own</em> <code>firebaseConfig</code> into <code>js/firebase-contact.js</code></label>
+          <label><input type="checkbox"> I published security rules that allow only <code>create</code> on <code>messages</code> (no public reading)</label>
+          <label><input type="checkbox"> The contact form saves a message and I can see it in the Firebase console</label>
+          <label><input type="checkbox"> The form shows a friendly message if saving fails</label>
+          <label><input type="checkbox"> I removed the old form handler from <code>main.js</code>, so messages are not sent twice</label>
+          <label><input type="checkbox"> My live GitHub Pages site also saves messages, and I know why security rules matter</label>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-success task-done">Mark task as done</button>
+            <span class="lab-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           QUIZ
+           ============================================================ -->
+      <section class="card" id="quiz-section" data-toc="Quiz" data-item="quiz" data-type="quiz">
+        <div class="section-label"><span class="type-tag type-quiz">Quiz</span><span class="type-hint">Test yourself</span><span class="points-tag">up to 40 points</span></div>
+        <h2>Check your understanding</h2>
+        <div id="quiz"></div>
+      </section>
+
+      <!-- ============================================================
+           SUMMARY (not tracked)
+           ============================================================ -->
+      <section class="card" id="summary" data-toc="Summary">
+        <h2>Summary</h2>
+        <ul>
+          <li>Plan first, then build in small milestones: set up, HTML, CSS, JavaScript, test.</li>
+          <li>Use a clean folder structure with lowercase, hyphenated names, and <code>index.html</code> as the home page.</li>
+          <li>Professional code is semantic, consistent, commented and accessible.</li>
+          <li>Commit to Git often, with clear messages.</li>
+          <li>GitHub Pages publishes a static site for free from a public repository.</li>
+          <li>Firebase Firestore stores data from a static site, and <strong>security rules</strong> protect it.</li>
+        </ul>
+        <div class="callout callout-tip">
+          <strong>Keep going</strong>
+          <p>Finish every milestone you have not ticked yet. The bonus tasks can be completed at any time.
+            Your finished site is excellent evidence of the skills in this unit.</p>
+        </div>
+        <p><a class="btn btn-primary" href="../../leaderboard.html">See the leaderboard</a>
+          <a class="btn btn-ghost" href="../../index.html">Back to all lectures</a></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="session-06.js"></script>
+</body>
+</html>
