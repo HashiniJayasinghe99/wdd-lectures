@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 05 | Web Design &amp; Development</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<!-- data-root tells the shared code how to get back to the site's main folder -->
+<body data-root="../../" data-page="lecture">
+
+  <header id="site-header" class="site-header"></header>
+
+  <div class="container lecture-layout">
+
+    <!-- Filled in by js/lecture.js: progress wheel + contents list -->
+    <aside class="lecture-sidebar" id="lecture-sidebar" aria-label="Lecture contents"></aside>
+
+    <main class="lecture-main">
+      <div id="signin-banner"></div>
+
+      <!-- ============================================================
+           OVERVIEW (not tracked for progress)
+           ============================================================ -->
+      <section class="card lecture-hero" id="overview" data-toc="Overview">
+        <p class="eyebrow">LO3 &middot; Session 05</p>
+        <h1>Introduction to JavaScript</h1>
+        <p class="muted">Web Design &amp; Development (Y/618/7419) &middot; Hashini Jayasinghe</p>
+
+        <h3>Learning outcomes of the module</h3>
+        <ul class="lo-list">
+          <li>LO1 Explain server technologies and management services associated with hosting and managing websites</li>
+          <li>LO2 Categorise website technologies, tools and software used to develop websites</li>
+          <li class="focus">LO3 Utilise website technologies, tools and techniques with good design principles to create a multipage website &larr; this session</li>
+          <li>LO4 Create and use a Test Plan to review the performance and design of a multipage website</li>
+        </ul>
+
+        <h3>Today's topics</h3>
+        <ul class="lo-list">
+          <li>What JavaScript is</li>
+          <li>How to add JavaScript to a page</li>
+          <li>Variables and operators</li>
+          <li>Events</li>
+        </ul>
+
+        <h3>How this lecture works</h3>
+        <p>Move through the lecture one step at a time with the <strong>Previous</strong> and <strong>Next</strong> buttons
+          (or the left and right arrow keys). Every step has a coloured label so you always know what you are doing:</p>
+        <div class="type-guide">
+          <div class="g-read"><span class="type-tag type-read">Theory</span><p>Reading and explanations. Stay on the step for a few seconds to earn <strong>2 points</strong>.</p></div>
+          <div class="g-activity"><span class="type-tag type-activity">Activity</span><p>Hands-on practice. Write code or finish a task to earn <strong>10 points</strong>.</p></div>
+          <div class="g-quiz"><span class="type-tag type-quiz">Quiz</span><p>Test yourself. Each correct answer earns <strong>5 points</strong>.</p></div>
+        </div>
+        <p class="muted">Sign in so your progress wheel and the leaderboard stay up to date. Look out for the blue <strong>Try it</strong> boxes in the theory steps: they are interactive demos that help you understand, and they do not give points.</p>
+      </section>
+
+      <!-- ============================================================
+           1. WHAT IS JAVASCRIPT?
+           ============================================================ -->
+      <section class="card" id="what" data-toc="1. What is JavaScript?" data-item="r_what" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>What is JavaScript?</h2>
+        <p><strong>JavaScript is a programming language for the web.</strong> It makes web pages <em>interactive</em>.</p>
+        <ul>
+          <li>It runs <strong>inside the web browser</strong>, so you need nothing extra to start.</li>
+          <li>It is used together with HTML and CSS.</li>
+          <li>Typical examples: a button click, form validation, an alert message.</li>
+        </ul>
+
+        <div class="grid grid-3">
+          <div class="idea"><span class="big" aria-hidden="true">&#127959;</span><h3>HTML</h3>
+            <p>The <strong>structure</strong> and content of the page.</p></div>
+          <div class="idea"><span class="big" aria-hidden="true">&#127912;</span><h3>CSS</h3>
+            <p>The <strong>style</strong>: colours, fonts and layout.</p></div>
+          <div class="idea"><span class="big" aria-hidden="true">&#9889;</span><h3>JavaScript</h3>
+            <p>The <strong>behaviour</strong>: what happens when the user does something.</p></div>
+        </div>
+
+        <div class="callout callout-note">
+          <strong>JavaScript is not Java</strong>
+          <p>Despite the name, they are two different languages. JavaScript was built for web browsers.
+            Java is used for other kinds of software.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           2. WHY USE JAVASCRIPT?
+           ============================================================ -->
+      <section class="card" id="why" data-toc="2. Why use JavaScript?" data-item="r_why" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Why use JavaScript?</h2>
+        <p>JavaScript allows us to:</p>
+        <ul>
+          <li>Show messages</li>
+          <li>Change the content of a web page</li>
+          <li>Validate forms</li>
+          <li>Create animations</li>
+          <li>Respond to user actions</li>
+        </ul>
+
+        <div class="demo" id="why-demo">
+          <span class="demo-tag">Try it</span>
+          <p class="muted" style="margin-bottom:10px">Pick a use. The code shown is real JavaScript that runs this demo.</p>
+          <div class="demo-buttons" id="why-buttons"></div>
+          <div class="demo-stage" id="why-stage"></div>
+          <pre class="code demo-code"><code id="why-code"></code></pre>
+          <p class="demo-caption" id="why-caption"></p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           3. HOW TO ADD JAVASCRIPT
+           ============================================================ -->
+      <section class="card" id="add" data-toc="3. How to add JavaScript" data-item="r_add" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>How to add JavaScript</h2>
+        <p>JavaScript is added to a page with the <code>&lt;script&gt;</code> tag. The code goes between the opening and closing tag.</p>
+
+<pre class="code"><code>&lt;script&gt;
+  alert("Hello World");
+&lt;/script&gt;</code></pre>
+
+        <h3>Where can the script go?</h3>
+        <div class="grid grid-3">
+          <div class="idea"><h3>Inside &lt;head&gt;</h3>
+            <p>Runs before the page body exists. Fine for functions that wait to be called.</p></div>
+          <div class="idea"><h3>Inside &lt;body&gt;</h3>
+            <p>Usually at the <strong>end</strong> of the body, so the page elements are already there when the script runs.</p></div>
+          <div class="idea"><h3>A separate .js file</h3>
+            <p>Best for real websites. Link it with <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code>.</p></div>
+        </div>
+
+<pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h1&gt;My Web Page&lt;/h1&gt;
+
+  &lt;script src="app.js"&gt;&lt;/script&gt;   &lt;!-- external file, just before &lt;/body&gt; --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <div class="callout callout-tip">
+          <strong>Why an external file?</strong>
+          <p>Just like external CSS, one <code>.js</code> file can be shared by many pages, and it keeps your HTML tidy.
+            In the practice editors on this site everything is on one page, so we use the inside-the-body way.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           4. JAVASCRIPT OUTPUT
+           ============================================================ -->
+      <section class="card" id="output" data-toc="4. JavaScript output" data-item="r_output" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>JavaScript output</h2>
+        <p>There are three common ways to show something.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Way</th><th>What happens</th><th>Used for</th></tr></thead>
+            <tbody>
+              <tr><td><code>alert("Hello")</code></td><td>A popup message box appears</td><td>Short messages to the user</td></tr>
+              <tr><td><code>console.log("Hello")</code></td><td>The text appears in the browser console (press <strong>F12</strong>)</td><td>Testing and debugging, invisible to visitors</td></tr>
+              <tr><td><code>element.textContent = "Hello"</code></td><td>Changes the text of an element on the page</td><td>Showing results on the page</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="demo" id="output-demo">
+          <span class="demo-tag">Try it</span>
+          <p class="muted" style="margin-bottom:10px">Click each button. For <code>console.log()</code>, open the console with <strong>F12</strong> to see the message.</p>
+          <div class="demo-buttons">
+            <button type="button" class="btn btn-ghost btn-small" id="out-alert">alert()</button>
+            <button type="button" class="btn btn-ghost btn-small" id="out-console">console.log()</button>
+            <button type="button" class="btn btn-ghost btn-small" id="out-page">textContent</button>
+          </div>
+          <div class="demo-stage"><p id="out-target" style="margin:0">This text will change.</p></div>
+          <pre class="code demo-code"><code id="output-code">Click a button.</code></pre>
+        </div>
+
+        <h3>Writing to the page</h3>
+        <p>To change an element, first <strong>find it</strong> by its <code>id</code>, then <strong>set</strong> its text.</p>
+
+<pre class="code"><code>&lt;p id="message"&gt;Old text&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("message").textContent = "New text!";
+&lt;/script&gt;</code></pre>
+
+        <div class="callout callout-note">
+          <strong>Quotes matter</strong>
+          <p>Text (a <em>string</em>) is always written inside quotes: <code>"Hello"</code> or <code>'Hello'</code>.
+            Every statement ends with a semicolon <code>;</code>.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 1: YOUR FIRST SCRIPT
+           ============================================================ -->
+      <section class="card" id="act-first" data-toc="Activity 1: Your first script" data-item="a_first" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 1</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Your first script</h2>
+        <p>Make a page with a heading and a button. When the button is clicked, a popup says <strong>Button clicked!</strong>.
+          Click the button in the preview to test it.</p>
+        <p class="muted">In VS Code, save the same code as <code>MyFirstJS.html</code> and open it in your browser.</p>
+        <div class="code-lab" data-activity="a_first"></div>
+      </section>
+
+      <!-- ============================================================
+           5. VALUES AND VARIABLES
+           ============================================================ -->
+      <section class="card" id="values" data-toc="5. Values and variables" data-item="r_values" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>JavaScript values and variables</h2>
+        <p>JavaScript has two kinds of values.</p>
+        <div class="grid grid-2">
+          <div class="idea"><h3>Literals</h3>
+            <p>Fixed values you write directly in the code.</p>
+            <p class="example">Numbers: <code>25</code> and <code>3.5</code><br>Text: <code>"Nimal"</code></p></div>
+          <div class="idea"><h3>Variables</h3>
+            <p>Containers that store data values. Each needs a <strong>unique name</strong>.</p>
+            <p class="example"><code>let age = 25;</code></p></div>
+        </div>
+
+        <h3>Creating variables</h3>
+<pre class="code"><code>let studentName = "Nimal";   // can change later
+let age = 25;
+const country = "Sri Lanka"; // never changes
+
+age = 26;                     // OK: let can be changed
+// country = "India";         // ERROR: const cannot be changed</code></pre>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Keyword</th><th>Use it when</th></tr></thead>
+            <tbody>
+              <tr><td><code>let</code></td><td>The value may change later</td></tr>
+              <tr><td><code>const</code></td><td>The value will never change</td></tr>
+              <tr><td><code>var</code></td><td>The old way. You will see it in older code, but prefer <code>let</code> and <code>const</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Rules for variable names</h3>
+        <ul>
+          <li>Use letters, digits, <code>_</code> and <code>$</code>. Do not start with a digit.</li>
+          <li>Names are <strong>case-sensitive</strong>: <code>age</code> and <code>Age</code> are different.</li>
+          <li>Do not use reserved words such as <code>let</code> or <code>function</code>.</li>
+          <li>Choose meaningful names: <code>totalPrice</code> is better than <code>x</code>.</li>
+        </ul>
+
+        <div class="demo" id="type-demo">
+          <span class="demo-tag">Try it</span>
+          <p class="muted" style="margin-bottom:10px">Type any value. JavaScript decides what <strong>type</strong> it is.</p>
+          <div class="row">
+            <label for="type-input">Value</label>
+            <input type="text" id="type-input" value="25" autocomplete="off">
+          </div>
+          <div class="demo-result" id="type-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           6. BASIC OPERATORS
+           ============================================================ -->
+      <section class="card" id="operators" data-toc="6. Basic operators" data-item="r_operators" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Basic operators</h2>
+        <p>Operators do calculations with values.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td><code>+</code></td><td>Add</td><td><code>10 + 4</code></td><td>14</td></tr>
+              <tr><td><code>-</code></td><td>Subtract</td><td><code>10 - 4</code></td><td>6</td></tr>
+              <tr><td><code>*</code></td><td>Multiply</td><td><code>10 * 4</code></td><td>40</td></tr>
+              <tr><td><code>/</code></td><td>Divide</td><td><code>10 / 4</code></td><td>2.5</td></tr>
+              <tr><td><code>%</code></td><td>Remainder after dividing</td><td><code>10 % 4</code></td><td>2</td></tr>
+              <tr><td><code>=</code></td><td>Assign a value to a variable</td><td><code>let x = 10;</code></td><td>x holds 10</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="demo" id="calc-demo">
+          <span class="demo-tag">Try it</span>
+          <p class="muted" style="margin-bottom:10px">Choose two numbers, then an operator.</p>
+          <div class="demo-controls">
+            <div class="row"><label for="calc-a">First number</label><input type="text" id="calc-a" value="10" autocomplete="off"></div>
+            <div class="row"><label for="calc-b">Second number</label><input type="text" id="calc-b" value="4" autocomplete="off"></div>
+          </div>
+          <div class="demo-buttons" id="calc-buttons"></div>
+          <pre class="code demo-code"><code id="calc-code">let result = 10 + 4;</code></pre>
+          <div class="demo-result" id="calc-result" aria-live="polite">Result: 14</div>
+        </div>
+
+        <h3>The + operator also joins text</h3>
+<pre class="code"><code>let first = "Hello";
+let second = "World";
+let greeting = first + " " + second;   // "Hello World"
+
+"5" + 3     // "53"  (text joined with text)
+5 + 3       // 8     (numbers added)</code></pre>
+
+        <div class="callout callout-tip">
+          <strong>Watch the quotes</strong>
+          <p>If a value is in quotes, JavaScript treats it as <em>text</em>, even if it looks like a number.
+            That is why <code>"5" + 3</code> gives <code>"53"</code> and not <code>8</code>.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 2: VARIABLES AND OPERATORS
+           ============================================================ -->
+      <section class="card" id="act-variables" data-toc="Activity 2: Variables and operators" data-item="a_variables" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 2</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Variables and operators</h2>
+        <p>Write a script that works out a shopping bill and shows it on the page.</p>
+        <div class="code-lab" data-activity="a_variables"></div>
+      </section>
+
+      <!-- ============================================================
+           7. JAVASCRIPT EVENTS
+           ============================================================ -->
+      <section class="card" id="events" data-toc="7. JavaScript events" data-item="r_events" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>JavaScript events</h2>
+        <p><strong>Events happen when users do something.</strong> JavaScript can wait for an event and then run code as a response.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Event</th><th>When it happens</th><th>HTML attribute</th></tr></thead>
+            <tbody>
+              <tr><td>Click</td><td>The user clicks an element</td><td><code>onclick</code></td></tr>
+              <tr><td>Hover</td><td>The mouse moves over an element, and moves away</td><td><code>onmouseover</code>, <code>onmouseout</code></td></tr>
+              <tr><td>Submit</td><td>A form is submitted</td><td><code>onsubmit</code></td></tr>
+              <tr><td>Change</td><td>The value of an input changes</td><td><code>onchange</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Event + response</h3>
+        <p>Put the event attribute on the element, and give it the code (or a <strong>function</strong>) to run.</p>
+<pre class="code"><code>&lt;button onclick="sayHello()"&gt;Click&lt;/button&gt;
+
+&lt;script&gt;
+  function sayHello() {
+    alert("Hello!");
+  }
+&lt;/script&gt;</code></pre>
+
+        <div class="callout callout-note">
+          <strong>What is a function?</strong>
+          <p>A function is a block of code with a name. It does nothing until it is <em>called</em>.
+            Here the click event calls <code>sayHello()</code>.</p>
+        </div>
+
+        <div class="demo" id="event-demo">
+          <span class="demo-tag">Try it</span>
+          <p class="muted" style="margin-bottom:10px">Three events. Click the first box, move your mouse over the second, and submit the form.</p>
+          <div class="grid grid-3">
+            <div class="idea"><h3>Click</h3>
+              <button type="button" class="btn btn-ghost" id="ev-click">Click me</button>
+              <p class="example" id="ev-click-out">Clicked 0 times</p></div>
+            <div class="idea"><h3>Hover</h3>
+              <div id="ev-hover" style="padding:16px;border-radius:10px;border:1px dashed #3a4b70;text-align:center">Move over me</div>
+              <p class="example" id="ev-hover-out">Mouse is outside</p></div>
+            <div class="idea"><h3>Submit</h3>
+              <form id="ev-form">
+                <button type="submit" class="btn btn-ghost">Submit</button>
+              </form>
+              <p class="example" id="ev-form-out">Not submitted</p></div>
+          </div>
+        </div>
+
+        <div class="callout callout-tip">
+          <strong>Two ways to listen</strong>
+          <p>In the activities you use the HTML attribute (<code>onclick="..."</code>). The demo above uses
+            <code>addEventListener</code> in a script. You will meet that way in later sessions.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 3: RESPOND TO EVENTS
+           ============================================================ -->
+      <section class="card" id="act-events" data-toc="Activity 3: Respond to events" data-item="a_events" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 3</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Respond to events</h2>
+        <p>Make a page react to a click and to the mouse. Try both in the preview.</p>
+        <div class="code-lab" data-activity="a_events"></div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 4: CLICK COUNTER
+           ============================================================ -->
+      <section class="card" id="act-counter" data-toc="Activity 4: Click counter" data-item="a_counter" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 4</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Click counter</h2>
+        <p>Put everything together: a variable, an operator, functions and events. Build a counter with three buttons.</p>
+        <div class="code-lab" data-activity="a_counter"></div>
+      </section>
+
+      <!-- ============================================================
+           QUIZ
+           ============================================================ -->
+      <section class="card" id="quiz-section" data-toc="Quiz" data-item="quiz" data-type="quiz">
+        <div class="section-label"><span class="type-tag type-quiz">Quiz</span><span class="type-hint">Test yourself</span><span class="points-tag">up to 50 points</span></div>
+        <h2>Check your understanding</h2>
+        <div id="quiz"></div>
+      </section>
+
+      <!-- ============================================================
+           SUMMARY (not tracked)
+           ============================================================ -->
+      <section class="card" id="summary" data-toc="Summary">
+        <h2>Summary</h2>
+        <ul>
+          <li>JavaScript is the programming language of the web. It runs in the browser and makes pages interactive.</li>
+          <li>Add it with <code>&lt;script&gt;</code>, either inside the page or in a separate <code>.js</code> file.</li>
+          <li>Show output with <code>alert()</code>, <code>console.log()</code> or by changing an element's <code>textContent</code>.</li>
+          <li>Variables store values: use <code>let</code> for values that change and <code>const</code> for values that do not.</li>
+          <li>Operators <code>+ - * / %</code> do calculations, and <code>+</code> also joins text.</li>
+          <li>Events such as <code>onclick</code> and <code>onmouseover</code> run a function when the user does something.</li>
+        </ul>
+        <div class="callout callout-tip">
+          <strong>Before the next session</strong>
+          <p>Finish any activities you have not completed. Save <code>MyFirstJS.html</code> and try changing the message,
+            adding a second button, and writing a message to the console.</p>
+        </div>
+        <p><a class="btn btn-primary" href="../../leaderboard.html">See the leaderboard</a>
+          <a class="btn btn-ghost" href="../../index.html">Back to all lectures</a></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="session-05.js"></script>
+</body>
+</html>

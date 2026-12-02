@@ -130,6 +130,29 @@ export const LEARNING_OUTCOMES = [
           { id: "quiz",         title: "Session 04 quiz",                    type: "quiz", questions: 10 },
         ],
       },
+      {
+        id: "s05",
+        session: "Session 05",
+        title: "Introduction to JavaScript",
+        summary:
+          "What JavaScript is and why we use it, how to add it to a page, showing output, " +
+          "variables and operators, and events such as click and hover.",
+        page: "lectures/lo3/session-05.html",
+        items: [
+          { id: "r_what",       title: "What is JavaScript?",                 type: "read" },
+          { id: "r_why",        title: "Why use JavaScript?",                 type: "read" },
+          { id: "r_add",        title: "How to add JavaScript",               type: "read" },
+          { id: "r_output",     title: "JavaScript output",                   type: "read" },
+          { id: "a_first",      title: "Activity 1: Your first script",       type: "activity" },
+          { id: "r_values",     title: "Values and variables",                type: "read" },
+          { id: "r_operators",  title: "Basic operators",                     type: "read" },
+          { id: "a_variables",  title: "Activity 2: Variables and operators", type: "activity" },
+          { id: "r_events",     title: "JavaScript events",                   type: "read" },
+          { id: "a_events",     title: "Activity 3: Respond to events",       type: "activity" },
+          { id: "a_counter",    title: "Activity 4: Click counter",           type: "activity" },
+          { id: "quiz",         title: "Session 05 quiz",                     type: "quiz", questions: 10 },
+        ],
+      },
     ],
   },
   {
