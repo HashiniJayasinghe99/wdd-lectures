@@ -43,6 +43,7 @@
           <li>Developer tools and responsive design</li>
           <li>Back-end development and technologies</li>
           <li>What is an API?</li>
+          <li>AI tools for web developers</li>
         </ul>
 
         <h3>How this lecture works</h3>
@@ -382,6 +383,61 @@
       </section>
 
       <!-- ============================================================
+           9. AI TOOLS FOR DEVELOPERS
+           ============================================================ -->
+      <section class="card" id="ai" data-toc="9. AI tools for developers" data-item="r_ai" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>AI tools for web developers</h2>
+        <p><strong>AI tools can write, explain and check code when you describe what you need.</strong> In the
+          <a href="https://survey.stackoverflow.co/2026/ai" target="_blank" rel="noopener">Stack Overflow Developer Survey 2026</a>, 83% of developers said they use at least one AI tool.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Type of tool</th><th>What it does</th><th>Examples</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Chat assistant</strong></td><td>Answers questions and explains code</td><td>ChatGPT, Claude, Gemini</td></tr>
+              <tr><td><strong>Coding assistant</strong></td><td>Suggests code while you type in the editor</td><td>GitHub Copilot</td></tr>
+              <tr><td><strong>Coding agent</strong></td><td>Changes files and runs commands to finish a whole task</td><td>Claude Code, Cursor</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/ai-workflow.svg" width="480" height="270" loading="lazy"
+            alt="Four steps in a loop: ask clearly, read every line, test it works, improve and explain"></div>
+          <figcaption>The developer is still responsible for the result.</figcaption>
+        </figure>
+        <h3>Ask clearly</h3>
+        <div class="grid grid-2">
+          <div class="idea"><h3>Weak request</h3><p>"Make me a form."</p></div>
+          <div class="idea"><h3>Better request</h3><p>"Write an HTML contact form with name, email and message. Give every field a label and make them all required. Use no JavaScript. Explain each attribute."</p></div>
+        </div>
+        <h3 style="margin-top:24px">Check everything</h3>
+        <p>AI answers can look correct and still be wrong. Suppose an AI tool gave you this code. Can you find three problems?</p>
+<pre class="code"><code>&lt;img src="menu.jpg"&gt;
+&lt;div onclick="orderNow()"&gt;Order now&lt;/div&gt;
+&lt;script&gt;
+  if (password === "cafe123") { showAdminPage(); }
+&lt;/script&gt;</code></pre>
+        <details>
+          <summary>Show the three problems</summary>
+          <ol>
+            <li>The image has no <code>alt</code> text, so a screen reader cannot describe it.</li>
+            <li>The button is a <code>div</code>. Keyboard users cannot reach it. Use <code>&lt;button&gt;</code>.</li>
+            <li>The password is in the page, where anyone can read it with developer tools. Passwords must be checked on the server.</li>
+          </ol>
+        </details>
+        <h3 style="margin-top:24px">Use it safely and honestly</h3>
+        <ul>
+          <li><strong>Never paste private data</strong>, such as passwords, API keys or customer details, into an AI tool.</li>
+          <li><strong>Only submit code you can explain.</strong> If you cannot explain a line, you are not ready to use it.</li>
+          <li><strong>Check facts</strong> in reliable documentation, such as MDN Web Docs.</li>
+        </ul>
+        <div class="callout">
+          <strong>Using AI in your assignments</strong>
+          <p>Handing in AI work as your own can be academic misconduct. Follow the rules in your assignment brief, say where you used AI, and ask your lecturer if you are not sure.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
            QUIZ
            ============================================================ -->
       <section class="card" id="quiz-section" data-toc="Quiz" data-item="quiz" data-type="quiz">
@@ -402,6 +458,7 @@
           <li>Responsive design uses flexible layouts, media queries and responsive images.</li>
           <li>The back end receives data, validates it, talks to the database and responds.</li>
           <li>An API lets the front end and back end, or two systems, share data.</li>
+          <li>AI tools can help you write and understand code. You must still read, test and be able to explain the result.</li>
         </ul>
         <div class="callout callout-tip">
           <strong>Before the next session</strong>
