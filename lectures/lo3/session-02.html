@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Session 02 | Web Design &amp; Development</title>
+  <script src="../../js/theme.js"></script>
   <link rel="stylesheet" href="../../css/style.css">
 </head>
 <!-- data-root tells the shared code how to get back to the site's main folder -->
@@ -62,6 +63,11 @@
         <h2>HTML forms</h2>
         <p><strong>An HTML form is used to collect user input.</strong> The input is most often sent to a server for processing.
           You use forms every day: logging in, signing up, searching, contacting a company, paying at a checkout.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/form-journey.svg" width="480" height="270" loading="lazy"
+            alt="A sign-up form sends data to a server, which checks it and sends a reply"></div>
+          <figcaption>What happens after the user presses Send.</figcaption>
+        </figure>
         <p>The <code>&lt;form&gt;</code> element creates a form. Everything the user types or picks goes inside it.</p>
 
 <pre class="code"><code>&lt;form action="/register" method="post"&gt;

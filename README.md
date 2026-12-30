@@ -12,10 +12,16 @@ wdd-lectures/
 ├── leaderboard.html      Ranking of students by points
 ├── profile.html          Student profile: progress wheel, edit display name
 ├── firestore.rules       Security rules to paste into Firebase
+├── assets/
+│   ├── figures/          Animated drawings (SVG) used in lectures and as covers
+│   └── images/           Photos and illustrations (WebP)
 ├── css/
 │   └── style.css         All styling (colours are at the top of the file)
 ├── js/
 │   ├── config.js         EDIT WEEKLY: module info, learning outcomes, lectures
+│   ├── theme.js          Light / dark theme switch
+│   ├── game.js           Levels, badges, stars, quests and study days
+│   ├── rewards.js        Reward cards shown on lecture pages
 │   ├── firebase-config.js  Your Firebase keys
 │   ├── db.js             The only file that talks to the database
 │   ├── auth.js           Sign in / sign out with registration number
@@ -24,10 +30,12 @@ wdd-lectures/
 │   ├── lecture.js        Shared code for every lecture page
 │   ├── components/
 │   │   ├── code-lab.js   Live HTML editor activities
+│   │   ├── sorter.js     "Sort into categories" activities
 │   │   └── quiz.js       Multiple-choice quiz
 │   └── pages/            One script per main page (home, leaderboard, profile)
 └── lectures/
     ├── _template/        Copy these two files to start a new lecture
+    ├── lo2/              LO2 lectures (sessions 01 to 03)
     └── lo3/
         ├── session-01.html   The lecture content
         └── session-01.js     Its activities and quiz questions
@@ -75,10 +83,40 @@ Only students who have a document can sign in. The website cannot create or dele
 1. Copy `lectures/_template/lecture.html` and `lecture.js` into the right folder,
    e.g. `lectures/lo2/session-02.html` and `session-02.js`. Keep them two folders deep.
 2. In the HTML file, change the last script line to `session-02.js`. In the JS file, change `"s02"` to your lecture id.
+   Every lecture id must be unique across all learning outcomes (LO2 uses `lo2_s01`, LO3 uses `s01`).
 3. Write your content in the HTML, and your activities and quiz in the JS file. `session-01` is a full example.
 4. Add the lecture to the right learning outcome in `js/config.js` (copy the `s01` entry). List every
    tracked item (`read`, `activity`, `quiz`) there, because the progress wheel counts them.
 5. Upload the site again. The home page, profile and leaderboard update by themselves.
+
+### Levels, badges and stars
+
+Everything is worked out from the saved progress, so there is nothing to add in Firebase.
+
+- **Levels:** edit the names and points in `LEVELS` in `js/config.js`. Add higher levels when you publish more lectures.
+- **Badges:** the list is in `js/game.js` (`BADGES`). A badge such as "complete every LO2 session" opens again if you add a new LO2 lecture.
+- **Stars:** each session has 3: all theory read, all activities done, and 80% or more in the quiz.
+- **Study days** are remembered on the student's own device only.
+
+### Light and dark theme
+
+The colours of both themes are at the top of `css/style.css`. A new page needs
+`<script src="js/theme.js"></script>` before its stylesheet link (the lecture template already has it).
+
+### Pictures and animated figures
+
+Each lecture in `js/config.js` has a `cover`: the picture on its home page card and at the top of the lecture.
+To add a figure inside a lecture, copy this and change the file name, the description (`alt`) and the caption:
+
+```html
+<figure class="figure">
+  <div class="figure-frame"><img src="../../assets/figures/client-server.svg" width="480" height="270" loading="lazy"
+    alt="Describe the picture for students who cannot see it"></div>
+  <figcaption>A short caption.</figcaption>
+</figure>
+```
+
+Animated SVG figures get a pause button automatically. Animations switch off for people whose device asks for reduced motion.
 
 ### Points
 

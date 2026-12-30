@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Session 05 | Web Design &amp; Development</title>
+  <script src="../../js/theme.js"></script>
   <link rel="stylesheet" href="../../css/style.css">
 </head>
 <!-- data-root tells the shared code how to get back to the site's main folder -->
@@ -61,6 +62,11 @@
         <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
         <h2>What is JavaScript?</h2>
         <p><strong>JavaScript is a programming language for the web.</strong> It makes web pages <em>interactive</em>.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/house.svg" width="480" height="270" loading="lazy"
+            alt="Three houses: HTML gives the structure, CSS gives the style and JavaScript gives the behaviour"></div>
+          <figcaption>JavaScript is the electricity: it makes the page do things.</figcaption>
+        </figure>
         <ul>
           <li>It runs <strong>inside the web browser</strong>, so you need nothing extra to start.</li>
           <li>It is used together with HTML and CSS.</li>
@@ -68,11 +74,11 @@
         </ul>
 
         <div class="grid grid-3">
-          <div class="idea"><span class="big" aria-hidden="true">&#127959;</span><h3>HTML</h3>
+          <div class="idea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><h3>HTML</h3>
             <p>The <strong>structure</strong> and content of the page.</p></div>
-          <div class="idea"><span class="big" aria-hidden="true">&#127912;</span><h3>CSS</h3>
+          <div class="idea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.6-1.500.3-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 11h.01M10 7h.01M15 7.500h.01"/></svg><h3>CSS</h3>
             <p>The <strong>style</strong>: colours, fonts and layout.</p></div>
-          <div class="idea"><span class="big" aria-hidden="true">&#9889;</span><h3>JavaScript</h3>
+          <div class="idea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>JavaScript</h3>
             <p>The <strong>behaviour</strong>: what happens when the user does something.</p></div>
         </div>
 
@@ -323,6 +329,11 @@ let greeting = first + " " + second;   // "Hello World"
         <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
         <h2>JavaScript events</h2>
         <p><strong>Events happen when users do something.</strong> JavaScript can wait for an event and then run code as a response.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/js-events.svg" width="480" height="270" loading="lazy"
+            alt="A click event runs the function sayHello and a Hello message appears"></div>
+          <figcaption>Event, code, response: the pattern behind every interactive page.</figcaption>
+        </figure>
         <div class="table-wrap">
           <table class="table">
             <thead><tr><th>Event</th><th>When it happens</th><th>HTML attribute</th></tr></thead>

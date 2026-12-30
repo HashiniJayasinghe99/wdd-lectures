@@ -6,19 +6,25 @@
 //   initLecture("s01", { activities, quiz, onReady });
 //
 // What this does:
+//   - adds the session's cover picture and a pause button on every animated figure
+//   - turns the contents list into a slide-in drawer on small screens
 //   - shows ONE section at a time, with Previous / Next buttons
 //   - fills the left sidebar (progress wheel + contents list with ticks)
 //   - draws the coloured step bar (blue = theory, green = activity, purple = quiz)
 //   - counts a theory section as "read" after it has been open for a few seconds
 //   - turns every <div class="code-lab"> into a live coding activity
+//   - turns every <div class="sorter"> into a "sort into categories" activity
 //   - turns <div id="quiz"> into the quiz
 //   - turns every <div class="task-checklist"> into a tick-box task
 // ---------------------------------------------------------------
 
-import { initPage, openLoginModal, showToast, wheelSVG, setWheel, escapeHtml } from "./ui.js";
+import { initPage, openLoginModal, showToast, celebrate, wheelSVG, setWheel, escapeHtml } from "./ui.js";
 import { getCurrentStudent, onAuthChange } from "./auth.js";
 import { findLecture, lectureProgress, completeItem, isItemDone } from "./progress.js";
+import { getLevel, starsHtml } from "./game.js";
+import { setupRewards } from "./rewards.js";
 import { setupCodeLab } from "./components/code-lab.js";
+import { setupSorter } from "./components/sorter.js";
 import { setupQuiz } from "./components/quiz.js";
 
 const READ_SECONDS = 5; // a theory section counts as read after this many seconds
@@ -50,15 +56,19 @@ export async function initLecture(lectureId, { activities = {}, quiz = [], onRea
   // Every <section data-toc="..."> is one step.
   const sections = Array.from(document.querySelectorAll("main section[data-toc]"));
 
+  buildCover(lecture);
+  buildFigures();
   buildSidebar(lecture, sections);
   buildSignInBanner();
   buildCodeLabs(lectureId, activities);
+  buildSorters(lectureId, activities);
   buildChecklists(lectureId);
 
   const quizBox = document.getElementById("quiz");
   if (quizBox && quiz.length > 0) setupQuiz(quizBox, lectureId, "quiz", quiz);
 
   if (onReady) onReady();
+  setupRewards(lecture);
 
   const showStep = buildStepNavigation(lecture, sections);
 
@@ -74,10 +84,87 @@ export async function initLecture(lectureId, { activities = {}, quiz = [], onRea
     startReadTimer(lecture.id, sections[currentIndex]); // count the section they are on after signing in
   });
 
-  // Open the step in the address (#act-links) or the first step.
+  // Open the step in the address (#act-links, or an item id such as #a_links) or the first step.
   const startId = location.hash.slice(1);
-  const startIndex = Math.max(0, sections.findIndex((s) => s.id === startId));
+  const startIndex = Math.max(0, sections.findIndex((s) => s.id === startId || (startId && s.dataset.item === startId)));
   showStep(startIndex, { scroll: false });
+}
+
+// ---------------------------------------------------------------
+// Pictures: the cover on the overview step, and animated figures
+// ---------------------------------------------------------------
+function buildCover(lecture) {
+  const overview = document.getElementById("overview");
+  if (!overview || !lecture.cover) return;
+  const root = document.body.dataset.root || "./";
+  overview.insertAdjacentHTML(
+    "afterbegin",
+    `<img class="lecture-cover" src="${root}${lecture.cover}" alt="" width="480" height="270">`
+  );
+}
+
+// Every <figure class="figure"> with an animated SVG gets a pause / play button.
+// The SVG files show a still picture when "#still" is added to their address.
+function buildFigures() {
+  const ICONS = {
+    pause: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.500 1H12v12H8.500z"/></svg>',
+    play: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>',
+  };
+  document.querySelectorAll('.figure img[src$=".svg"]').forEach((image) => {
+    const source = image.getAttribute("src");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "figure-pause";
+    let playing = true;
+
+    const update = () => {
+      button.innerHTML = playing ? ICONS.pause : ICONS.play;
+      button.setAttribute("aria-label", playing ? "Pause animation" : "Play animation");
+    };
+    button.addEventListener("click", () => {
+      playing = !playing;
+      image.src = playing ? source : `${source}#still`;
+      update();
+    });
+    update();
+    image.closest(".figure-frame").after(button);
+  });
+}
+
+// ---------------------------------------------------------------
+// Small screens: the contents list slides in from the left
+// ---------------------------------------------------------------
+function setupDrawer() {
+  const openButton = document.getElementById("contents-btn");
+  const sidebar = document.getElementById("lecture-sidebar");
+  const page = document.documentElement;
+  let shade = null;
+
+  function setOpen(open) {
+    if (open === page.classList.contains("drawer-open")) return;
+    page.classList.toggle("drawer-open", open);
+    openButton.setAttribute("aria-expanded", open);
+    if (open) {
+      shade = document.createElement("div");
+      shade.className = "drawer-shade";
+      shade.addEventListener("click", () => setOpen(false));
+      document.body.appendChild(shade);
+      sidebar.querySelector(".drawer-close").focus();
+    } else {
+      shade.remove();
+      openButton.focus({ preventScroll: true });
+    }
+  }
+
+  openButton.addEventListener("click", () => setOpen(true));
+  sidebar.addEventListener("click", (event) => {
+    if (event.target.closest(".toc a, .drawer-close")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+  // Turning a tablet to landscape shows the normal sidebar again.
+  matchMedia("(min-width: 1001px)").addEventListener("change", () => setOpen(false));
 }
 
 // ---------------------------------------------------------------
@@ -96,10 +183,12 @@ function buildStepNavigation(lecture, sections) {
     <div class="step-meta">
       <span id="step-count"></span>
       <span id="step-type" class="type-tag"></span>
+      <button type="button" class="btn btn-ghost btn-small contents-btn" id="contents-btn" aria-expanded="false" aria-controls="lecture-sidebar">Contents</button>
     </div>
     <div class="step-segments" id="step-segments"></div>`;
   const banner = document.getElementById("signin-banner");
   banner.after(bar);
+  setupDrawer();
 
   const segmentsBox = bar.querySelector("#step-segments");
   sections.forEach((section, index) => {
@@ -229,13 +318,16 @@ function buildSidebar(lecture, sections) {
     .join("");
 
   sidebar.innerHTML = `
+    <button type="button" class="btn btn-ghost btn-small drawer-close">Close contents</button>
     <div class="sidebar-progress">
       ${wheelSVG(0, { size: 72, stroke: 8 })}
       <div>
-        <strong>${escapeHtml(lecture.session)}</strong>
+        <strong>${escapeHtml(lecture.loId)} ${escapeHtml(lecture.session)}</strong>
         <small id="sidebar-count"></small>
+        <span id="sidebar-stars"></span>
       </div>
     </div>
+    <div class="sidebar-level" id="sidebar-level" hidden></div>
     <ul class="legend-types" aria-label="Colour guide">
       <li><span class="dot dot-theory"></span>Theory: read and learn</li>
       <li><span class="dot dot-activity"></span>Activity: do it yourself</li>
@@ -256,10 +348,21 @@ function refreshSidebar(lecture) {
   if (!student) {
     setWheel(wheel, 0);
     count.textContent = "Sign in to track progress";
+    document.getElementById("sidebar-stars").innerHTML = "";
+    document.getElementById("sidebar-level").hidden = true;
   } else {
     const progress = lectureProgress(student, lecture);
     setWheel(wheel, progress.percent);
     count.textContent = `${progress.done} of ${progress.total} done`;
+    document.getElementById("sidebar-stars").innerHTML = starsHtml(student, lecture);
+
+    const level = getLevel(student.points);
+    const levelBox = document.getElementById("sidebar-level");
+    levelBox.hidden = false;
+    levelBox.innerHTML = `
+      <strong>Level ${level.number}: ${escapeHtml(level.name)}</strong>
+      <div class="bar bar-level"><span style="width:${level.percent}%"></span></div>
+      <small>${level.next ? `${level.toNext} points to level ${level.number + 1}` : "Top level reached"}</small>`;
   }
 
   document.querySelectorAll("#lecture-sidebar [data-tick]").forEach((tick) => {
@@ -315,6 +418,20 @@ function buildCodeLabs(lectureId, activities) {
 }
 
 // ---------------------------------------------------------------
+// "Sort into categories" activities
+// ---------------------------------------------------------------
+function buildSorters(lectureId, activities) {
+  document.querySelectorAll(".sorter").forEach((box) => {
+    const itemId = box.dataset.activity;
+    if (!activities[itemId]) {
+      console.error(`No activity data for "${itemId}"`);
+      return;
+    }
+    setupSorter(box, lectureId, itemId, activities[itemId]);
+  });
+}
+
+// ---------------------------------------------------------------
 // Tick-box tasks (for work done outside the page, like drawing a wireframe)
 // ---------------------------------------------------------------
 function buildChecklists(lectureId) {
@@ -333,6 +450,7 @@ function buildChecklists(lectureId) {
         status.textContent = "Tick every box when you have done it.";
         return;
       }
+      celebrate();
       if (!getCurrentStudent()) {
         status.className = "lab-status ok";
         status.textContent = "Well done! Sign in to save your progress and earn points.";

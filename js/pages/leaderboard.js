@@ -4,6 +4,7 @@
 import { getAllStudents } from "../db.js";
 import { initPage, showToast, escapeHtml } from "../ui.js";
 import { getCurrentStudent, onAuthChange } from "../auth.js";
+import { getBadges, getLevel } from "../game.js";
 import { calculatePoints, overallProgress } from "../progress.js";
 
 const SHOW_TOP = 20; // how many rows to show
@@ -21,10 +22,13 @@ async function loadLeaderboard() {
     rankedStudents = students
       .map((student) => {
         const safe = { completed: {}, scores: {}, ...student };
+        const points = calculatePoints(safe);
         return {
           regNo: student.regNo,
           name: student.displayName || "Student",
-          points: calculatePoints(safe),
+          points,
+          level: getLevel(points),
+          badges: getBadges(safe).filter((badge) => badge.earned).length,
           percent: overallProgress(safe).percent,
         };
       })
@@ -57,14 +61,33 @@ function renderTable() {
       return `
         <tr class="${isMe ? "me-row" : ""}">
           <td class="rank">${s.rank}</td>
-          <td>${escapeHtml(s.name)}${isMe ? " <small>(you)</small>" : ""}</td>
+          <td>${escapeHtml(s.name)}${isMe ? " <small>(you)</small>" : ""}
+            <small class="rank-level">Level ${s.level.number}, ${escapeHtml(s.level.name)}<span>, ${s.badges} ${s.badges === 1 ? "badge" : "badges"}</span></small></td>
           <td class="points">${s.points}</td>
           <td><div class="bar" title="${s.percent}% complete"><span style="width:${s.percent}%"></span></div></td>
         </tr>`;
     })
     .join("");
 
+  // The top three stand on a podium once somebody has earned points.
+  const topThree = rows.slice(0, 3).filter((s) => s.points > 0);
+  const podiumHtml =
+    topThree.length === 3
+      ? `<div class="podium">${[topThree[1], topThree[0], topThree[2]]
+          .map(
+            (s) => `
+            <div class="podium-${s.rank}">
+              <span class="avatar" aria-hidden="true">${escapeHtml(s.name.trim().charAt(0).toUpperCase())}</span>
+              <div class="podium-name">${escapeHtml(s.name)}</div>
+              <div class="podium-points">${s.points} points</div>
+              <div class="podium-step">${s.rank}</div>
+            </div>`
+          )
+          .join("")}</div>`
+      : "";
+
   box.innerHTML = `
+    ${podiumHtml}
     <table class="table leaderboard">
       <thead><tr><th>Rank</th><th>Name</th><th>Points</th><th>Progress</th></tr></thead>
       <tbody>${rowsHtml}</tbody>

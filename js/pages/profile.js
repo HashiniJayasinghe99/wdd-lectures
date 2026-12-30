@@ -5,6 +5,8 @@
 import { initPage, openLoginModal, showToast, wheelSVG, escapeHtml } from "../ui.js";
 import { getCurrentStudent, signOut, notifyChange, onAuthChange } from "../auth.js";
 import { updateStudent } from "../db.js";
+import { badgeWallHtml, getBadges, getLevel, starsHtml } from "../game.js";
+import { LEVELS } from "../config.js";
 import { getAllLectures, lectureProgress, overallProgress } from "../progress.js";
 
 const root = document.getElementById("profile-root");
@@ -25,6 +27,8 @@ function render() {
   }
 
   const overall = overallProgress(student);
+  const level = getLevel(student.points);
+  const badges = getBadges(student);
   const quizzesTaken = Object.keys(student.scores).length;
 
   // One row per published lecture.
@@ -35,8 +39,9 @@ function render() {
         <div class="profile-lecture">
           ${wheelSVG(progress.percent, { size: 64, stroke: 7 })}
           <div class="info">
-            <h4>${escapeHtml(lecture.session)}: ${escapeHtml(lecture.title)}</h4>
+            <h4>${escapeHtml(lecture.loId)} ${escapeHtml(lecture.session)}: ${escapeHtml(lecture.title)}</h4>
             <p>${progress.done} of ${progress.total} items done</p>
+            ${starsHtml(student, lecture)}
           </div>
           <a class="btn btn-ghost btn-small" href="${lecture.page}">Open</a>
         </div>`;
@@ -57,6 +62,23 @@ function render() {
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="card">
+      <h2>Level ${level.number}: ${escapeHtml(level.name)}</h2>
+      <ol class="level-path">${LEVELS.map(
+        (step, i) => `
+        <li class="${i + 1 < level.number ? "passed" : ""} ${i + 1 === level.number ? "current" : ""}">
+          <span>${i + 1}</span><strong>${escapeHtml(step.name)}</strong><small>${step.points} points</small>
+        </li>`
+      ).join("")}</ol>
+    </section>
+
+    <section class="card" id="badges">
+      <h2>My badges</h2>
+      <p class="muted">${badges.filter((badge) => badge.earned).length} of ${badges.length} earned.
+        In each session you can also earn 3 stars: read all the theory, finish all the activities, and score 80% or more in the quiz.</p>
+      ${badgeWallHtml(badges)}
     </section>
 
     <section class="card">
@@ -112,4 +134,5 @@ async function saveName(event) {
 // ---------- Start ----------
 await initPage();
 render();
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 onAuthChange(render);

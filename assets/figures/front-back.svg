@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 480 270" width="480" height="270" role="img">
+<title>The front end is the visible tip of the iceberg and the back end is hidden below the water</title>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.blink{animation:blink 2s infinite}.d2{animation-delay:.4s}.d3{animation-delay:.8s}
+@keyframes blink{50%{opacity:.25}}
+.w1{animation:w 5s linear infinite}@keyframes w{to{transform:translateX(80px)}}.w2{animation:w 8s linear infinite reverse}.berg{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
+/* Opening the file as name.svg#still shows it without movement. */
+svg:target *{animation:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16244a"/><stop offset="1" stop-color="#0c1429"/></linearGradient><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#33466f" opacity=".55"/></pattern></defs><rect width="480" height="270" fill="url(#g)"/><rect width="480" height="270" fill="url(#p)"/>
+<g class="w2" ><path d="M-80 104q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V270H-80z" fill="#1c4a8a" opacity=".55"/></g><g class="berg" ><path d="M152 108L196 46l30 14 26-34 40 40 38 42z" fill="#dfeaff"/><path d="M252 26l40 40 38 42h-60z" fill="#b5ccff"/><path d="M130 112h222l-34 74-50 66-66-16-46-60z" fill="#3a63c4"/><path d="M352 112l-34 74-50 66-6-140z" fill="#2c4d9f"/><text x="238" y="92" font-size="19" text-anchor="middle" fill="#0c1a3a" font-weight="700" >Front end</text><text x="240" y="146" font-size="21" text-anchor="middle" fill="#eef3ff" font-weight="700" >Back end</text><text x="240" y="172" font-size="16" text-anchor="middle" fill="#dbe6ff" font-weight="400" >server, logic,</text><text x="240" y="193" font-size="16" text-anchor="middle" fill="#dbe6ff" font-weight="400" >database</text></g><g class="w1" ><path d="M-80 110q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V270H-80z" fill="#2f74d0" opacity=".16"/></g><text x="20" y="60" font-size="16" text-anchor="start" fill="#ffb454" font-weight="600" >You see this</text><text x="20" y="206" font-size="16" text-anchor="start" fill="#ffb454" font-weight="600" >You do</text><text x="20" y="226" font-size="16" text-anchor="start" fill="#ffb454" font-weight="600" >not see this</text>
+</svg>

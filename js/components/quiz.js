@@ -13,7 +13,7 @@
 import { saveQuizResult, itemKey } from "../progress.js";
 import { getCurrentStudent } from "../auth.js";
 import { POINTS } from "../config.js";
-import { showToast, escapeHtml } from "../ui.js";
+import { celebrate, showToast, escapeHtml } from "../ui.js";
 
 export function setupQuiz(container, lectureId, itemId, questions) {
   drawQuestions();
@@ -90,6 +90,8 @@ export function setupQuiz(container, lectureId, itemId, questions) {
       explain.hidden = false;
       fieldset.querySelectorAll("input").forEach((input) => (input.disabled = true));
     });
+
+    if (score / questions.length >= 0.8) celebrate(); // 80% or more
 
     // Replace the submit button with the result and a retry button.
     const actions = form.querySelector(".lab-actions");

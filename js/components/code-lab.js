@@ -32,7 +32,7 @@
 
 import { completeItem, isItemDone } from "../progress.js";
 import { getCurrentStudent } from "../auth.js";
-import { showToast } from "../ui.js";
+import { celebrate, showToast } from "../ui.js";
 import { hasCssRule } from "./css-check.js";
 
 // Added to the end of the preview when practiceSubmit is on. It stops the form from really
@@ -189,6 +189,7 @@ export function setupCodeLab(container, lectureId, itemId, activity) {
   }
 
   async function finish() {
+    celebrate();
     if (!getCurrentStudent()) {
       setStatus("ok", "Well done, all goals complete! Sign in to save your progress and earn points.");
       return;

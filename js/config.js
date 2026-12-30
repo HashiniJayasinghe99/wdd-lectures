@@ -29,6 +29,19 @@ export const POINTS = {
   quizQuestion: 5,  // each correct quiz answer
 };
 
+// Student levels. "points" is the score needed to reach the level.
+// When you publish more lectures, add higher levels to the end of the list.
+export const LEVELS = [
+  { name: "Explorer",        points: 0 },
+  { name: "Page Starter",    points: 50 },
+  { name: "Tag Builder",     points: 120 },
+  { name: "Style Maker",     points: 220 },
+  { name: "Script Runner",   points: 350 },
+  { name: "Site Builder",    points: 500 },
+  { name: "Full-Stack Hero", points: 680 },
+  { name: "Web Master",      points: 850 },
+];
+
 // ---------------------------------------------------------------
 // Learning outcomes and their lectures
 // ---------------------------------------------------------------
@@ -36,6 +49,7 @@ export const POINTS = {
 // A quiz item also needs "questions" (how many questions it has).
 // Item ids use only letters, numbers and underscores (Firebase safe).
 // An item can have its own "points" (for example bonus activities worth 20).
+// "cover" is the picture shown on the home page and at the top of the lecture.
 // If "points" is left out, the value from POINTS above is used.
 // ---------------------------------------------------------------
 
@@ -52,7 +66,80 @@ export const LEARNING_OUTCOMES = [
     title:
       "Categorise website technologies, tools and software used to develop websites",
     criteria: ["P3", "P4", "M3"],
-    lectures: [],
+    // LO2 ids start with "lo2_" because LO3 already uses s01, s02...
+    // Every lecture id must be different: it is the key for students' saved progress.
+    lectures: [
+      {
+        id: "lo2_s01",
+        session: "Session 01",
+        title: "Introduction to Web Development & Technologies",
+        summary:
+          "What web development is, static and dynamic websites and web applications, how the web works, " +
+          "the types of web developer, and the technologies that form a technology stack.",
+        page: "lectures/lo2/session-01.html",
+        cover: "assets/figures/website-parts.svg",
+        items: [
+          { id: "r_what",    title: "What is web development?",             type: "read" },
+          { id: "r_classes", title: "Web development classification",       type: "read" },
+          { id: "a_classes", title: "Activity 1: Classify the website",     type: "activity" },
+          { id: "r_how",     title: "How the web works",                    type: "read" },
+          { id: "r_roles",   title: "Web developers: role and types",       type: "read" },
+          { id: "a_roles",   title: "Activity 2: Who does this job?",       type: "activity" },
+          { id: "r_tech",    title: "Web development technologies",         type: "read" },
+          { id: "a_tech",    title: "Activity 3: Sort the technologies",    type: "activity" },
+          { id: "r_stack",   title: "Technology stacks",                    type: "read" },
+          { id: "a_stack",   title: "Activity 4: MEAN or LAMP?",            type: "activity" },
+          { id: "quiz",      title: "LO2 Session 01 quiz",                  type: "quiz", questions: 10 },
+        ],
+      },
+      {
+        id: "lo2_s02",
+        session: "Session 02",
+        title: "Front-End & Back-End Technologies",
+        summary:
+          "Front-end development, frameworks and libraries, CSS frameworks, browser developer tools, " +
+          "responsive design, back-end development and technologies, and what an API does.",
+        page: "lectures/lo2/session-02.html",
+        cover: "assets/figures/front-back.svg",
+        items: [
+          { id: "r_front",      title: "What is front-end development?",       type: "read" },
+          { id: "r_frameworks", title: "Front-end frameworks and libraries",   type: "read" },
+          { id: "r_css",        title: "CSS frameworks",                       type: "read" },
+          { id: "a_css",        title: "Activity 1: Style with Bootstrap",     type: "activity" },
+          { id: "r_devtools",   title: "Browser developer tools",              type: "read" },
+          { id: "a_devtools",   title: "Activity 2: Explore developer tools",  type: "activity" },
+          { id: "r_responsive", title: "Responsive web design",                type: "read" },
+          { id: "a_responsive", title: "Activity 3: Make it responsive",       type: "activity" },
+          { id: "r_back",       title: "What is back-end development?",        type: "read" },
+          { id: "r_backtech",   title: "Back-end technologies",                type: "read" },
+          { id: "a_sort",       title: "Activity 4: Categorise the tools",     type: "activity" },
+          { id: "r_api",        title: "APIs",                                 type: "read" },
+          { id: "quiz",         title: "LO2 Session 02 quiz",                  type: "quiz", questions: 10 },
+        ],
+      },
+      {
+        id: "lo2_s03",
+        session: "Session 03",
+        title: "Website Builders vs Custom-Built Websites",
+        summary:
+          "What website builders are and how they work, popular builders, custom-built websites, " +
+          "the advantages and limitations of each, and how to choose the right approach.",
+        page: "lectures/lo2/session-03.html",
+        cover: "assets/figures/builder-steps.svg",
+        items: [
+          { id: "r_builders",  title: "What are website builders?",               type: "read" },
+          { id: "r_popular",   title: "Popular website builders",                 type: "read" },
+          { id: "a_popular",   title: "Activity 1: Match the builder",            type: "activity" },
+          { id: "r_proscons",  title: "Builders: advantages and limitations",     type: "read" },
+          { id: "r_custom",    title: "Custom-built websites",                    type: "read" },
+          { id: "a_compare",   title: "Activity 2: Builder or custom?",           type: "activity" },
+          { id: "r_choose",    title: "How to choose the right approach",         type: "read" },
+          { id: "a_choose",    title: "Activity 3: Advise the client",            type: "activity" },
+          { id: "a_recommend", title: "Activity 4: Write a recommendation",       type: "activity" },
+          { id: "quiz",        title: "LO2 Session 03 quiz",                      type: "quiz", questions: 10 },
+        ],
+      },
+    ],
   },
   {
     id: "LO3",
@@ -68,6 +155,7 @@ export const LEARNING_OUTCOMES = [
           "What web design and development are, how wireframes plan a site, " +
           "and your first hands-on HTML: headings, paragraphs, links, images, lists, tables and div.",
         page: "lectures/lo3/session-01.html",
+        cover: "assets/figures/wireframe-to-site.svg",
         items: [
           { id: "r_design",    title: "What is web design?",                 type: "read" },
           { id: "r_wireframe", title: "Wireframes: the blueprint",           type: "read" },
@@ -93,6 +181,7 @@ export const LEARNING_OUTCOMES = [
           "Collect user input: the form element and its attributes, input types, labels, " +
           "drop-down lists, text areas, buttons and input validation.",
         page: "lectures/lo3/session-02.html",
+        cover: "assets/figures/form-journey.svg",
         items: [
           { id: "r_forms",        title: "HTML forms and form attributes",   type: "read" },
           { id: "r_elements",     title: "Form elements",                    type: "read" },
@@ -115,6 +204,7 @@ export const LEARNING_OUTCOMES = [
           "What CSS is, its syntax, the box model, relative and absolute positioning, " +
           "the three ways to apply CSS, and selectors. Finish by restyling MyWebPage.html.",
         page: "lectures/lo3/session-04.html",
+        cover: "assets/figures/css-style.svg",
         items: [
           { id: "r_what",       title: "What is CSS?",                       type: "read" },
           { id: "r_syntax",     title: "CSS syntax",                         type: "read" },
@@ -140,6 +230,7 @@ export const LEARNING_OUTCOMES = [
           "What JavaScript is and why we use it, how to add it to a page, showing output, " +
           "variables and operators, and events such as click and hover.",
         page: "lectures/lo3/session-05.html",
+        cover: "assets/figures/js-events.svg",
         items: [
           { id: "r_what",       title: "What is JavaScript?",                 type: "read" },
           { id: "r_why",        title: "Why use JavaScript?",                 type: "read" },
@@ -164,6 +255,7 @@ export const LEARNING_OUTCOMES = [
           "professional folder structure. Tick off each milestone to earn marks, then publish it on " +
           "GitHub Pages and connect Firebase for bonus points.",
         page: "lectures/lo3/session-06.html",
+        cover: "assets/figures/deploy.svg",
         items: [
           { id: "r_brief",     title: "The project brief",                          type: "read" },
           { id: "r_structure", title: "Folder structure and naming",                type: "read" },

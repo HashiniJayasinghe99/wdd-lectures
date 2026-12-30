@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Web Design &amp; Development | Lectures</title>
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -15,6 +16,9 @@
   <main class="container">
     <!-- Module details (filled in by js/pages/home.js from js/config.js) -->
     <section class="hero" id="hero"></section>
+
+    <!-- Number of lectures, activities and questions (counted from js/config.js) -->
+    <section class="course-stats" id="course-stats" aria-label="Course in numbers"></section>
 
     <section class="how-it-works grid grid-3" aria-label="How this site works">
       <div class="how-step">
@@ -31,7 +35,10 @@
       </div>
     </section>
 
-    <h2 class="section-title">Learning outcomes and lectures</h2>
+    <!-- Level, quests, study days and badges (js/pages/home.js) -->
+    <section class="game" id="game" aria-label="Your learning journey"></section>
+
+    <h2 class="section-title" id="lectures">Learning outcomes and lectures</h2>
     <div id="lo-list"></div>
   </main>
 
