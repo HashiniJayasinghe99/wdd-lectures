@@ -89,6 +89,7 @@ export const LEARNING_OUTCOMES = [
           { id: "a_tech",    title: "Activity 3: Sort the technologies",    type: "activity" },
           { id: "r_stack",   title: "Technology stacks",                    type: "read" },
           { id: "a_stack",   title: "Activity 4: MEAN or LAMP?",            type: "activity" },
+          { id: "r_modern",  title: "A modern stack",                       type: "read" },
           { id: "quiz",      title: "LO2 Session 01 quiz",                  type: "quiz", questions: 10 },
         ],
       },
@@ -98,7 +99,7 @@ export const LEARNING_OUTCOMES = [
         title: "Front-End & Back-End Technologies",
         summary:
           "Front-end development, frameworks and libraries, CSS frameworks, browser developer tools, " +
-          "responsive design, back-end development and technologies, and what an API does.",
+          "responsive design, back-end development and technologies, what an API does, and how to use AI tools well.",
         page: "lectures/lo2/session-02.html",
         cover: "assets/figures/front-back.svg",
         items: [
@@ -114,6 +115,7 @@ export const LEARNING_OUTCOMES = [
           { id: "r_backtech",   title: "Back-end technologies",                type: "read" },
           { id: "a_sort",       title: "Activity 4: Categorise the tools",     type: "activity" },
           { id: "r_api",        title: "APIs",                                 type: "read" },
+          { id: "r_ai",         title: "AI tools for web developers",          type: "read" },
           { id: "quiz",         title: "LO2 Session 02 quiz",                  type: "quiz", questions: 10 },
         ],
       },
@@ -202,7 +204,7 @@ export const LEARNING_OUTCOMES = [
         title: "Styling with CSS",
         summary:
           "What CSS is, its syntax, the box model, relative and absolute positioning, " +
-          "the three ways to apply CSS, and selectors. Finish by restyling MyWebPage.html.",
+          "the three ways to apply CSS, selectors and CSS Grid. Finish by restyling MyWebPage.html.",
         page: "lectures/lo3/session-04.html",
         cover: "assets/figures/css-style.svg",
         items: [
@@ -217,8 +219,10 @@ export const LEARNING_OUTCOMES = [
           { id: "a_ways",       title: "Activity 4: Three ways",             type: "activity" },
           { id: "r_selectors",  title: "CSS selectors",                      type: "read" },
           { id: "a_selectors",  title: "Activity 5: Selectors",              type: "activity" },
+          { id: "r_grid",       title: "CSS Grid layout",                    type: "read" },
+          { id: "a_grid",       title: "Activity 6: Grid gallery",           type: "activity" },
           { id: "r_advanced",   title: "Going further and best practices",   type: "read" },
-          { id: "a_mypage",     title: "Activity 6: Restyle MyWebPage",      type: "activity" },
+          { id: "a_mypage",     title: "Activity 7: Restyle MyWebPage",      type: "activity" },
           { id: "quiz",         title: "Session 04 quiz",                    type: "quiz", questions: 10 },
         ],
       },

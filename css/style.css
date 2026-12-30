@@ -737,6 +737,9 @@ summary { cursor: pointer; color: var(--primary); }
 .flex-box:nth-child(1) { background: #6f9bff; }
 .flex-box:nth-child(2) { background: #2fd39a; }
 .flex-box:nth-child(3) { background: #b794f6; }
+.grid-stage { display: grid; border: 2px dashed var(--dot); border-radius: 10px; padding: 8px; background: var(--surface); }
+.grid-stage div { min-height: 48px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; color: #05261b; background: #2fd39a; }
+.grid-stage div:first-child { background: #6f9bff; }
 .hit { outline: 2px solid var(--accent); outline-offset: 2px; background: var(--accent-soft); border-radius: 4px; }
 .selector-input { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .selector-input input { flex: 1; min-width: 180px; font-family: var(--mono); }

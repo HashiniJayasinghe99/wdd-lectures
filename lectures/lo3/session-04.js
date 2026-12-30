@@ -234,7 +234,46 @@ const activities = {
     ],
   },
 
-  // ----- Activity 6: restyle MyWebPage (from the slides) -----
+  // ----- Activity 6: a gallery with CSS Grid -----
+  a_grid: {
+    prototype: galleryPage(`
+    .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .featured { grid-column: span 2; }`),
+    instructions: `
+      <ol>
+        <li>Turn on grid for <code>.gallery</code></li>
+        <li>Give it <strong>three columns</strong></li>
+        <li>Add a <strong>gap</strong> between the boxes</li>
+        <li>Make the <code>.featured</code> box cover <strong>two columns</strong></li>
+      </ol>`,
+    starter: galleryPage(`
+    .gallery {
+      /* Write your grid code here */
+
+    }
+
+    .featured {
+
+    }`),
+    checks: [
+      { label: "Grid is on: .gallery { display: grid; }", css: { selector: ".gallery", property: "display", value: /^grid$/i } },
+      {
+        label: "Three columns: .gallery { grid-template-columns: ...; }",
+        test: (page) => {
+          const value = (ruleDeclarations(page, ".gallery")["grid-template-columns"] || "").trim();
+          const isSize = (text) => /^(\d*\.?\d+(fr|px|%|rem|em)|auto)$/i.test(text);
+          const repeated = value.match(/^repeat\(\s*3\s*,\s*([^\s)]+)\s*\)$/i);
+          if (repeated) return isSize(repeated[1]);
+          const columns = value.split(/\s+/);
+          return columns.length === 3 && columns.every(isSize);
+        },
+      },
+      { label: "Space between the boxes: .gallery { gap: ...; }", css: { selector: ".gallery", property: ["gap", "grid-gap"], value: /[1-9]/ } },
+      { label: "The featured box covers two columns: .featured { grid-column: span 2; }", css: { selector: ".featured", property: "grid-column", value: /^(span\s+2|1\s*\/\s*(3|span\s+2))$/i } },
+    ],
+  },
+
+  // ----- Activity 7: restyle MyWebPage (from the slides) -----
   a_mypage: {
     prototype: myPageWithCss(`
     body { background-color: #eef3ff; font-family: Arial, sans-serif; }
@@ -276,6 +315,31 @@ const activities = {
     ],
   },
 };
+
+// The gallery page for the Grid activity, with room for CSS. Used as the starter and the target.
+function galleryPage(css) {
+  return `<!DOCTYPE html>
+<html>
+<head>
+  <title>Campus Gallery</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .gallery div { background: #dfe7ff; padding: 20px 8px; text-align: center; }
+${css}
+  </style>
+</head>
+<body>
+  <h1>Campus Gallery</h1>
+  <div class="gallery">
+    <div class="featured">Library</div>
+    <div>Lab</div>
+    <div>Cafe</div>
+    <div>Garden</div>
+    <div>Hall</div>
+  </div>
+</body>
+</html>`;
+}
 
 // The MyWebPage page from Session 01, with room for CSS. Used as the starter and the target.
 function myPageWithCss(css) {
@@ -686,6 +750,28 @@ function setupFlexDemo() {
 }
 
 // ---------------------------------------------------------------
+// DEMO 8: CSS Grid
+// ---------------------------------------------------------------
+function setupGridDemo() {
+  const stage = document.getElementById("grid-stage");
+  const columns = document.getElementById("grid-columns");
+  const gap = document.getElementById("grid-gap");
+  const span = document.getElementById("grid-span");
+  const code = document.getElementById("grid-code");
+
+  function update() {
+    stage.style.gridTemplateColumns = columns.value;
+    stage.style.gap = gap.value;
+    stage.firstElementChild.style.gridColumn = `span ${span.value}`;
+    code.textContent =
+      `.container {\n  display: grid;\n  grid-template-columns: ${columns.value};\n  gap: ${gap.value};\n}` +
+      (span.value === "2" ? `\n\n.box-1 {\n  grid-column: span 2;\n}` : "");
+  }
+  [columns, gap, span].forEach((control) => control.addEventListener("input", update));
+  update();
+}
+
+// ---------------------------------------------------------------
 // START
 // ---------------------------------------------------------------
 function setupDemos() {
@@ -696,6 +782,7 @@ function setupDemos() {
   setupWaysDemo();
   setupSelectorDemo();
   setupFlexDemo();
+  setupGridDemo();
 }
 
 initLecture("s04", { activities, quiz, onReady: setupDemos });

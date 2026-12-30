@@ -43,6 +43,7 @@
           <li>The box model and positioning</li>
           <li>Types of CSS</li>
           <li>CSS selectors</li>
+          <li>CSS Grid layout</li>
         </ul>
 
         <h3>How this lecture works</h3>
@@ -372,9 +373,90 @@
       </section>
 
       <!-- ============================================================
-           7. ADVANCED + BEST PRACTICES
+           7. CSS GRID
            ============================================================ -->
-      <section class="card" id="advanced" data-toc="7. Going further" data-item="r_advanced" data-type="read">
+      <section class="card" id="css-grid" data-toc="7. CSS Grid" data-item="r_grid" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>CSS Grid layout</h2>
+        <p><strong>CSS Grid arranges elements in columns and rows.</strong> You turn it on for a container, and its children become grid items.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/css-grid.svg" width="480" height="270" loading="lazy"
+            alt="Five boxes in a list move into a grid with three columns. Box 1 covers two columns"></div>
+          <figcaption>The HTML stays the same. The CSS decides where each box goes.</figcaption>
+        </figure>
+<pre class="code"><code>.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}</code></pre>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>CSS</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>display: grid</code></td><td>Makes the element a grid container</td></tr>
+              <tr><td><code>grid-template-columns</code></td><td>Sets how many columns there are and how wide each one is</td></tr>
+              <tr><td><code>1fr</code></td><td>One share of the free space. <code>2fr</code> is twice as wide as <code>1fr</code>.</td></tr>
+              <tr><td><code>repeat(3, 1fr)</code></td><td>A shorter way to write <code>1fr 1fr 1fr</code></td></tr>
+              <tr><td><code>gap</code></td><td>Space between items, but not around the outside</td></tr>
+              <tr><td><code>grid-column: span 2</code></td><td>Used on an item, so that it covers two columns</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="demo" id="grid-demo">
+          <span class="demo-tag">Try it</span>
+          <p class="muted" style="margin-bottom:10px">Change the grid and watch the six boxes move.</p>
+          <div class="demo-controls">
+            <label for="grid-columns">grid-template-columns</label>
+            <select id="grid-columns"><option>1fr 1fr 1fr</option><option>1fr 1fr</option><option>2fr 1fr</option><option>80px 1fr</option><option>repeat(4, 1fr)</option></select>
+            <label for="grid-gap">gap</label>
+            <select id="grid-gap"><option>8px</option><option>0px</option><option>20px</option></select>
+            <label for="grid-span">Box 1 covers</label>
+            <select id="grid-span"><option value="1">1 column</option><option value="2">2 columns</option></select>
+          </div>
+          <div class="grid-stage" id="grid-stage"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
+          <pre class="code demo-code"><code id="grid-code" aria-live="polite"></code></pre>
+        </div>
+
+        <h3>Make it work on a phone</h3>
+        <p>Three columns are too narrow on a small screen. This one line lets the browser choose how many columns fit:</p>
+<pre class="code"><code>.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}</code></pre>
+        <p>Each column is at least 200px wide. A wide screen shows several columns and a phone shows one, without a media query.</p>
+
+        <h3>Grid or Flexbox?</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th></th><th>Flexbox</th><th>Grid</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Direction</strong></td><td>One direction: a row or a column</td><td>Two directions: rows and columns together</td></tr>
+              <tr><td><strong>Good for</strong></td><td>A navigation bar, a row of buttons</td><td>A photo gallery, a page layout, a set of cards</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-tip">
+          <strong>Use them together</strong>
+          <p>Many sites use Grid for the page and Flexbox for the small parts inside it. You need both for your website project in Session 06.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 6: CSS GRID
+           ============================================================ -->
+      <section class="card" id="act-grid" data-toc="Activity 6: Grid gallery" data-item="a_grid" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 6</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Build a gallery with Grid</h2>
+        <p>Turn a plain list of boxes into a three-column gallery.</p>
+        <div class="code-lab" data-activity="a_grid"></div>
+      </section>
+
+      <!-- ============================================================
+           8. ADVANCED + BEST PRACTICES
+           ============================================================ -->
+      <section class="card" id="advanced" data-toc="8. Going further" data-item="r_advanced" data-type="read">
         <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
         <h2>Advanced CSS techniques for modern websites</h2>
         <p>Once you master the fundamentals, explore these areas to build more dynamic and responsive designs:</p>
@@ -421,10 +503,10 @@
       </section>
 
       <!-- ============================================================
-           ACTIVITY 6: RESTYLE MYWEBPAGE (from the slides)
+           ACTIVITY 7: RESTYLE MYWEBPAGE (from the slides)
            ============================================================ -->
-      <section class="card" id="act-mypage" data-toc="Activity 6: Restyle MyWebPage" data-item="a_mypage" data-type="activity">
-        <div class="section-label"><span class="type-tag type-activity">Activity 6</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+      <section class="card" id="act-mypage" data-toc="Activity 7: Restyle MyWebPage" data-item="a_mypage" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 7</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
         <h2>Update MyWebPage.html with style changes</h2>
         <p>Back to the page you built in Session 01. Update it with the style changes below. Compare your result with the
           finished page.</p>
@@ -456,6 +538,7 @@
           <li><code>position: relative</code> moves an element from its normal place. <code>position: absolute</code> places it from the nearest positioned ancestor.</li>
           <li>CSS can be <strong>inline</strong>, <strong>internal</strong> or <strong>external</strong>. External stylesheets are best for real websites.</li>
           <li>Selectors: <code>element</code>, <code>.class</code>, <code>#id</code> and <code>grouping, selectors</code>.</li>
+          <li>CSS Grid arranges items in columns and rows: <code>display: grid</code>, <code>grid-template-columns</code> and <code>gap</code>.</li>
           <li>Keep CSS clean: comment it, understand specificity and validate it.</li>
         </ul>
         <div class="callout callout-tip">
