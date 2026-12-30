@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LO2 Session 02 | Web Design &amp; Development</title>
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<!-- data-root tells the shared code how to get back to the site's main folder -->
+<body data-root="../../" data-page="lecture">
+
+  <header id="site-header" class="site-header"></header>
+
+  <div class="container lecture-layout">
+
+    <!-- Filled in by js/lecture.js: progress wheel + contents list -->
+    <aside class="lecture-sidebar" id="lecture-sidebar" aria-label="Lecture contents"></aside>
+
+    <main class="lecture-main">
+      <div id="signin-banner"></div>
+
+      <!-- ============================================================
+           OVERVIEW (not tracked for progress)
+           ============================================================ -->
+      <section class="card lecture-hero" id="overview" data-toc="Overview">
+        <p class="eyebrow">LO2 &middot; Session 02</p>
+        <h1>Front&#8209;End &amp; Back&#8209;End Technologies</h1>
+        <p class="muted">Web Design &amp; Development (Y/618/7419) &middot; Hashini Jayasinghe</p>
+
+        <h3>Learning outcomes of the module</h3>
+        <ul class="lo-list">
+          <li>LO1 Explain server technologies and management services associated with hosting and managing websites</li>
+          <li class="focus">LO2 Categorise website technologies, tools and software used to develop websites &larr; this session</li>
+          <li>LO3 Utilise website technologies, tools and techniques with good design principles to create a multipage website</li>
+          <li>LO4 Create and use a Test Plan to review the performance and design of a multipage website</li>
+        </ul>
+
+        <h3>Today's topics</h3>
+        <ul class="lo-list">
+          <li>Front-end development</li>
+          <li>Front-end frameworks and CSS frameworks</li>
+          <li>Developer tools and responsive design</li>
+          <li>Back-end development and technologies</li>
+          <li>What is an API?</li>
+        </ul>
+
+        <h3>How this lecture works</h3>
+        <p>Move through the lecture one step at a time with the <strong>Previous</strong> and <strong>Next</strong> buttons
+          (or the left and right arrow keys).</p>
+        <div class="type-guide">
+          <div class="g-read"><span class="type-tag type-read">Theory</span><p>Stay on the step for a few seconds to earn <strong>2 points</strong>.</p></div>
+          <div class="g-activity"><span class="type-tag type-activity">Activity</span><p>Sort, code or finish a task to earn <strong>10 points</strong>.</p></div>
+          <div class="g-quiz"><span class="type-tag type-quiz">Quiz</span><p>Each correct answer earns <strong>5 points</strong>.</p></div>
+        </div>
+        <p class="muted">Sign in so your progress wheel and the leaderboard stay up to date.</p>
+      </section>
+
+      <!-- ============================================================
+           1. FRONT-END DEVELOPMENT
+           ============================================================ -->
+      <section class="card" id="front" data-toc="1. Front-end development" data-item="r_front" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>What is front&#8209;end development?</h2>
+        <p><strong>Front-end development is the client-side part of a website: everything the user sees, clicks, reads and
+          interacts with in the browser.</strong></p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/front-back.svg" width="480" height="270" loading="lazy"
+            alt="An iceberg: the small part above the water is the front end and the large part below is the back end"></div>
+          <figcaption>Visitors see the front end. Most of the work can be hidden in the back end.</figcaption>
+        </figure>
+        <h3>It focuses on</h3>
+        <div class="grid grid-2">
+          <div class="idea"><h3>Layout</h3><p>Where things sit on the page.</p></div>
+          <div class="idea"><h3>Design</h3><p>Colours, fonts and images.</p></div>
+          <div class="idea"><h3>User interaction</h3><p>Menus, buttons, forms and animations.</p></div>
+          <div class="idea"><h3>Responsiveness</h3><p>Working well on every screen size.</p></div>
+        </div>
+        <h3 style="margin-top:24px">Responsibilities of a front-end developer</h3>
+        <ul>
+          <li>Designing the page structure</li>
+          <li>Creating user-friendly interfaces</li>
+          <li>Making websites responsive (mobile-friendly)</li>
+          <li>Ensuring browser compatibility, so the site works in Chrome, Edge, Firefox and Safari</li>
+        </ul>
+        <h3 style="margin-top:24px">Front end and back end at a glance</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th></th><th>Front end</th><th>Back end</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Runs on</strong></td><td>The client (browser)</td><td>The server</td></tr>
+              <tr><td><strong>Users can see it</strong></td><td>Yes</td><td>No</td></tr>
+              <tr><td><strong>Technologies</strong></td><td>HTML, CSS, JavaScript, React, Angular</td><td>Django, Node.js, PHP, .NET, Spring Boot (Java)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           2. FRAMEWORKS AND LIBRARIES
+           ============================================================ -->
+      <section class="card" id="frameworks" data-toc="2. Frameworks and libraries" data-item="r_frameworks" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Front&#8209;end frameworks and libraries</h2>
+        <p>Frameworks and libraries are code that other developers have already written and tested. They help you build <strong>faster and cleaner user interfaces</strong>.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/components.svg" width="480" height="270" loading="lazy"
+            alt="Menu, card and button components are placed onto a page"></div>
+          <figcaption>Build a component once, then reuse it. Here the same card is used twice.</figcaption>
+        </figure>
+        <div class="grid grid-3">
+          <div class="idea"><h3>React</h3><p>Component-based UI. You build small pieces, such as a card or a menu, and reuse them.</p></div>
+          <div class="idea"><h3>Angular</h3><p>A full framework. It includes routing, forms and other tools in one package.</p></div>
+          <div class="idea"><h3>Vue.js</h3><p>Lightweight and flexible. You can add it to one part of a page or build a whole site.</p></div>
+        </div>
+        <h3 style="margin-top:24px">Framework or library?</h3>
+        <ul>
+          <li>A <strong>library</strong> is a toolbox. You call its code when you need it. React describes itself as a library.</li>
+          <li>A <strong>framework</strong> is more like the frame of a house. It decides the structure and you fill it in. Angular is a framework.</li>
+        </ul>
+        <div class="callout callout-tip">
+          <strong>Do you always need one?</strong>
+          <p>No. A small site works well with plain HTML, CSS and JavaScript. A framework helps most when the site is large or very interactive.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           3. CSS FRAMEWORKS
+           ============================================================ -->
+      <section class="card" id="css" data-toc="3. CSS frameworks" data-item="r_css" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>CSS frameworks</h2>
+        <p><strong>A CSS framework is a pre-written, ready-to-use library of CSS code.</strong> It gives you a foundation for styling pages quickly and consistently, so you do not have to write every style from scratch.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/css-style.svg" width="480" height="270" loading="lazy"
+            alt="A plain HTML page changes into a colourful designed page as CSS is applied"></div>
+          <figcaption>A CSS framework gives you ready-made styles like these.</figcaption>
+        </figure>
+        <div class="grid grid-3">
+          <div class="idea"><h3>Layout systems</h3><p>Rows and columns that line up for you.</p></div>
+          <div class="idea"><h3>Utility classes</h3><p>Small classes that do one job, such as adding space.</p></div>
+          <div class="idea"><h3>Design components</h3><p>Standard buttons, cards and menus. Mainly in component frameworks such as Bootstrap.</p></div>
+        </div>
+        <h3 style="margin-top:24px">Bootstrap and Tailwind CSS</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th></th><th>Bootstrap</th><th>Tailwind CSS</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Style</strong></td><td>Ready-made components</td><td>Small utility classes you combine</td></tr>
+              <tr><td><strong>A blue button</strong></td><td><code>class="btn btn-primary"</code></td><td><code>class="bg-blue-600 text-white px-4 py-2 rounded"</code></td></tr>
+              <tr><td><strong>Good for</strong></td><td>Getting a neat page quickly</td><td>Creating your own unique design</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 1: STYLE WITH BOOTSTRAP
+           ============================================================ -->
+      <section class="card" id="act-css" data-toc="Activity 1: Style with Bootstrap" data-item="a_css" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 1</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Style a page with Bootstrap</h2>
+        <p>The page below already loads Bootstrap. Add classes and watch plain HTML change, without writing any CSS yourself. You need an internet connection to see the styles.</p>
+        <div class="code-lab" data-activity="a_css"></div>
+      </section>
+
+      <!-- ============================================================
+           4. DEVELOPER TOOLS
+           ============================================================ -->
+      <section class="card" id="devtools" data-toc="4. Developer tools" data-item="r_devtools" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Browser developer tools</h2>
+        <p>Modern browsers include free tools for developers. Press <strong>F12</strong>, or right-click a page and choose <strong>Inspect</strong>.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/images/devtools.webp" width="1000" height="812" loading="lazy"
+            alt="Browser developer tools showing the Elements panel, the Styles panel and an error in the Console"></div>
+          <figcaption>Developer tools: HTML at the top left, CSS at the top right and the Console below.</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Task</th><th>Panel in Chrome or Edge</th><th>What you can do</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Inspect HTML and CSS</strong></td><td>Elements</td><td>See the code of any element and try out style changes</td></tr>
+              <tr><td><strong>Debug JavaScript</strong></td><td>Console and Sources</td><td>Read error messages and run code one line at a time</td></tr>
+              <tr><td><strong>Test responsiveness</strong></td><td>Device toolbar</td><td>View the page at phone and tablet sizes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Your changes are temporary</strong>
+          <p>Editing a page in developer tools only changes your own view. Refresh and the original returns.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 2: EXPLORE DEVELOPER TOOLS
+           ============================================================ -->
+      <section class="card" id="act-devtools" data-toc="Activity 2: Explore developer tools" data-item="a_devtools" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 2</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Explore the developer tools</h2>
+        <p>Open any website in a new tab on a computer, press <strong>F12</strong>, and work through this list.</p>
+        <div class="task-checklist" data-activity="a_devtools">
+          <label><input type="checkbox"> I opened the developer tools and found the Elements panel</label>
+          <label><input type="checkbox"> I selected a heading and found its HTML tag</label>
+          <label><input type="checkbox"> I changed the text or colour of the heading, then refreshed to undo it</label>
+          <label><input type="checkbox"> I opened the Console and typed <code>2 + 3</code></label>
+          <label><input type="checkbox"> I switched on the device toolbar and viewed the page at a phone size</label>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-success task-done">Mark task as done</button>
+            <span class="lab-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           5. RESPONSIVE WEB DESIGN
+           ============================================================ -->
+      <section class="card" id="responsive" data-toc="5. Responsive web design" data-item="r_responsive" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Responsive web design</h2>
+        <p><strong>Responsive design ensures that a website works on desktop, tablet and mobile.</strong> There is one website, and its layout adapts to the screen.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/responsive.svg" width="480" height="270" loading="lazy"
+            alt="The same page with three columns on a desktop, two on a tablet and one on a phone"></div>
+          <figcaption>The same three blocks are arranged to suit each screen.</figcaption>
+        </figure>
+        <div class="grid grid-3">
+          <div class="idea"><h3>Flexible layouts</h3><p>Use %, <code>fr</code> or flexbox instead of fixed pixel widths.</p></div>
+          <div class="idea"><h3>Media queries</h3><p>Apply different CSS at different screen sizes.</p></div>
+          <div class="idea"><h3>Responsive images</h3><p>Images shrink to fit: <code>max-width: 100%</code></p></div>
+        </div>
+        <div class="demo" id="responsive-demo" style="margin-top:18px">
+          <span class="demo-tag">Try it</span>
+          <p>Choose a device. The same page changes from three columns to two, then to one.</p>
+          <div class="demo-buttons">
+            <button type="button" class="btn btn-ghost btn-small" data-width="640" data-columns="3">Desktop</button>
+            <button type="button" class="btn btn-ghost btn-small" data-width="420" data-columns="2">Tablet</button>
+            <button type="button" class="btn btn-ghost btn-small" data-width="220" data-columns="1">Mobile</button>
+          </div>
+          <div class="demo-stage">
+            <div class="wire" id="responsive-page" style="transition: max-width 0.3s">
+              <div class="wire-nav">MENU</div>
+              <div class="wire-cards" style="border:0"><div>Card 1</div><div>Card 2</div><div>Card 3</div></div>
+              <div class="wire-footer">FOOTER</div>
+            </div>
+          </div>
+          <p class="demo-caption" aria-live="polite"></p>
+        </div>
+        <h3>What a media query looks like</h3>
+<pre class="code"><code>.cards { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+
+/* When the screen is 600px wide or less */
+@media (max-width: 600px) {
+  .cards { grid-template-columns: 1fr; }
+}</code></pre>
+        <div class="callout callout-note">
+          <strong>Do not forget the viewport tag</strong>
+          <p>Without <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> in the head, phones may show a shrunken desktop page.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 3: MAKE IT RESPONSIVE
+           ============================================================ -->
+      <section class="card" id="act-responsive" data-toc="Activity 3: Make it responsive" data-item="a_responsive" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 3</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Make a page responsive</h2>
+        <p>This page always shows three columns, even on a phone. Fix it using the three techniques.</p>
+        <div class="code-lab" data-activity="a_responsive"></div>
+      </section>
+
+      <!-- ============================================================
+           6. BACK-END DEVELOPMENT
+           ============================================================ -->
+      <section class="card" id="back" data-toc="6. Back-end development" data-item="r_back" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>What is back&#8209;end development?</h2>
+        <p><strong>Back-end development handles the server-side logic of a website.</strong> If the front end is the face, the back end is the brain. It is responsible for:</p>
+        <div class="grid grid-2">
+          <div class="idea"><h3>Processing requests</h3><p>Reading what the browser asked for and preparing an answer.</p></div>
+          <div class="idea"><h3>Managing databases</h3><p>Saving, finding, updating and deleting data.</p></div>
+          <div class="idea"><h3>Authentication and authorisation</h3><p>Authentication checks who you are. Authorisation checks what you are allowed to do.</p></div>
+          <div class="idea"><h3>Business logic</h3><p>The rules of the organisation, such as "free delivery over Rs. 5,000".</p></div>
+        </div>
+        <h3 style="margin-top:24px">What the back end does, step by step</h3>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/backend-steps.svg" width="480" height="270" loading="lazy"
+            alt="Four steps in a loop: receive, validate, database, respond"></div>
+          <figcaption>The four jobs of the back end.</figcaption>
+        </figure>
+        <ol class="steps-list">
+          <li><div><strong>Receive data from the front end</strong>A student submits a login form.</div></li>
+          <li><div><strong>Validate the user input</strong>Is the email filled in and in the right format?</div></li>
+          <li><div><strong>Communicate with the database</strong>Is there a matching account?</div></li>
+          <li><div><strong>Send a response back</strong>"Welcome", or "Please try again".</div></li>
+        </ol>
+        <div class="callout callout-note">
+          <strong>Always validate on the server too</strong>
+          <p>A user can switch off or bypass checks in the browser. Front-end checks help the user, and back-end checks protect the site.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           7. BACK-END TECHNOLOGIES
+           ============================================================ -->
+      <section class="card" id="backtech" data-toc="7. Back-end technologies" data-item="r_backtech" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Back&#8209;end technologies</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Technology</th><th>Known for</th><th>Frameworks and tools</th></tr></thead>
+            <tbody>
+              <tr><td><strong>PHP</strong></td><td>Widely used with MySQL. WordPress is written in it.</td><td>Laravel</td></tr>
+              <tr><td><strong>Python</strong></td><td>Easy to read</td><td>Django, Flask</td></tr>
+              <tr><td><strong>Java</strong></td><td>Large enterprise applications</td><td>Spring Boot</td></tr>
+              <tr><td><strong>JavaScript (Node.js)</strong></td><td>The same language on the front end and the back end</td><td>Express.js</td></tr>
+              <tr><td><strong>C# (.NET)</strong></td><td>Applications built with Microsoft technology</td><td>ASP.NET Core</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Language, runtime or framework?</strong>
+          <p>PHP, Python and Java are <strong>languages</strong>. Node.js is a <strong>runtime</strong> that lets JavaScript run on a server. Django and Flask are <strong>frameworks</strong> written in Python.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 4: CATEGORISE THE TOOLS
+           ============================================================ -->
+      <section class="card" id="act-sort" data-toc="Activity 4: Categorise the tools" data-item="a_sort" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 4</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Categorise the tools</h2>
+        <p>Decide what kind of tool each one is.</p>
+        <div class="sorter" data-activity="a_sort"></div>
+      </section>
+
+      <!-- ============================================================
+           8. APIS
+           ============================================================ -->
+      <section class="card" id="api" data-toc="8. APIs" data-item="r_api" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>APIs (Application Programming Interfaces)</h2>
+        <p><strong>An API is a set of rules that lets one piece of software talk to another.</strong> APIs allow:</p>
+        <ul>
+          <li>The front end to communicate with the back end</li>
+          <li>Different systems to share data</li>
+        </ul>
+        <h3>The restaurant example</h3>
+        <p>You sit at the table, the waiter takes your order to the kitchen, and the waiter brings your food. You never walk into the kitchen.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/images/restaurant-api.webp" width="1000" height="740" loading="lazy"
+            alt="A waiter with API on his apron serves a customer while chefs cook in the kitchen labelled backend"></div>
+          <figcaption>The customer is the front end, the waiter is the API and the kitchen is the back end.</figcaption>
+        </figure>
+        <div class="demo" id="api-demo">
+          <span class="demo-tag">Try it</span>
+          <p>Follow one order. Press <strong>Next step</strong>.</p>
+          <div class="demo-buttons">
+            <button type="button" class="btn btn-ghost btn-small" data-move="-1">Back</button>
+            <button type="button" class="btn btn-primary btn-small" data-move="1">Next step</button>
+          </div>
+          <div class="demo-stage">
+            <div class="flow">
+              <div class="flow-box" data-part="client"><strong>Customer</strong><small>front end</small></div>
+              <div class="flow-box" data-part="api"><strong>Waiter</strong><small>API</small></div>
+              <div class="flow-box" data-part="server"><strong>Kitchen</strong><small>back end</small></div>
+            </div>
+          </div>
+          <p class="demo-caption" aria-live="polite"></p>
+        </div>
+        <h3>What the data looks like</h3>
+        <p>Many APIs send data as <strong>JSON</strong>, a simple text format:</p>
+<pre class="code"><code>{
+  "dish": "Rice and curry",
+  "price": 650,
+  "available": true
+}</code></pre>
+        <div class="callout callout-tip">
+          <strong>APIs you already use</strong>
+          <p>A shop site showing a Google map, a "Sign in with Google" button and a weather app all get their information through APIs.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           QUIZ
+           ============================================================ -->
+      <section class="card" id="quiz-section" data-toc="Quiz" data-item="quiz" data-type="quiz">
+        <div class="section-label"><span class="type-tag type-quiz">Quiz</span><span class="type-hint">Test yourself</span><span class="points-tag">up to 50 points</span></div>
+        <h2>Check your understanding</h2>
+        <div id="quiz"></div>
+      </section>
+
+      <!-- ============================================================
+           SUMMARY (NOT TRACKED)
+           ============================================================ -->
+      <section class="card" id="summary" data-toc="Summary">
+        <h2>Summary</h2>
+        <ul>
+          <li>The front end is what users see in the browser. The back end is the logic on the server.</li>
+          <li>React, Angular and Vue.js help build user interfaces. Bootstrap and Tailwind CSS help style them.</li>
+          <li>Developer tools (F12) inspect HTML and CSS, debug JavaScript and test responsiveness.</li>
+          <li>Responsive design uses flexible layouts, media queries and responsive images.</li>
+          <li>The back end receives data, validates it, talks to the database and responds.</li>
+          <li>An API lets the front end and back end, or two systems, share data.</li>
+        </ul>
+        <div class="callout callout-tip">
+          <strong>Before the next session</strong>
+          <p>Make a table with three columns: front end, back end and database. Add every technology from Sessions 01 and 02, with one sentence saying what each is for.</p>
+        </div>
+        <p><a class="btn btn-primary" href="../../leaderboard.html">See the leaderboard</a>
+          <a class="btn btn-ghost" href="../../index.html">Back to all lectures</a></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="session-02.js"></script>
+</body>
+</html>

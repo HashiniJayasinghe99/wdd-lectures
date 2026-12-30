@@ -41,6 +41,20 @@ export async function initPage() {
 // ---------------------------------------------------------------
 // Header
 // ---------------------------------------------------------------
+const SUN_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg>';
+const MOON_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg>';
+
+function showThemeIcon() {
+  const button = document.getElementById("theme-btn");
+  if (!button) return;
+  const isLight = document.documentElement.dataset.theme === "light";
+  button.innerHTML = isLight ? MOON_ICON : SUN_ICON;
+  button.title = isLight ? "Use dark theme" : "Use light theme";
+  button.setAttribute("aria-label", button.title);
+}
+document.addEventListener("theme-changed", showThemeIcon);
+
 function renderHeader() {
   const header = document.getElementById("site-header");
   if (!header) return;
@@ -81,9 +95,26 @@ function renderHeader() {
         <span class="brand-mark">&lt;/&gt;</span>
         <span>WDD <small>${escapeHtml(MODULE.code)}</small></span>
       </a>
-      <nav class="nav" aria-label="Main">${navHtml}</nav>
+      <nav class="nav" id="main-nav" aria-label="Main">${navHtml}</nav>
       <div class="header-account">${accountHtml}</div>
+      <button type="button" class="theme-btn" id="theme-btn"></button>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-controls="main-nav" aria-expanded="false"><span></span></button>
     </div>`;
+
+  const themeButton = document.getElementById("theme-btn");
+  themeButton.addEventListener("click", () => window.toggleTheme()); // from js/theme.js
+  showThemeIcon();
+
+  // Small screens: the menu button opens and closes the links.
+  const menuButton = document.getElementById("menu-btn");
+  const setMenu = (open) => {
+    document.getElementById("main-nav").classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", open);
+  };
+  menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+  header.onkeydown = (event) => {
+    if (event.key === "Escape") setMenu(false);
+  };
 
   const signInButton = document.getElementById("signin-btn");
   if (signInButton) signInButton.addEventListener("click", openLoginModal);
@@ -207,6 +238,24 @@ export function showToast(message) {
   document.body.appendChild(toast);
   setTimeout(() => toast.classList.add("toast-hide"), 3000);
   setTimeout(() => toast.remove(), 3500);
+}
+
+// ---------------------------------------------------------------
+// A short burst of confetti when a student completes something
+// ---------------------------------------------------------------
+export function celebrate() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colours = ["#6f9bff", "#2fd39a", "#b794f6", "#ffb454"];
+  for (let i = 0; i < 40; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.background = colours[i % colours.length];
+    piece.style.animationDelay = `${Math.random() * 0.5}s`;
+    piece.style.setProperty("--drift", `${Math.random() * 160 - 80}px`);
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 3000);
+  }
 }
 
 // ---------------------------------------------------------------

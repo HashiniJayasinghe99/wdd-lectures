@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 480 270" width="480" height="270" role="img">
+<title>The same page on a desktop, a tablet and a phone</title>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.blink{animation:blink 2s infinite}.d2{animation-delay:.4s}.d3{animation-delay:.8s}
+@keyframes blink{50%{opacity:.25}}
+.s1{animation:on 6s infinite;animation-delay:0.00s}.s2{animation:on 6s infinite;animation-delay:2.00s}.s3{animation:on 6s infinite;animation-delay:4.00s}@keyframes on{0%,22%{opacity:1}30%,92%{opacity:.35}100%{opacity:1}}
+/* Opening the file as name.svg#still shows it without movement. */
+svg:target *{animation:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16244a"/><stop offset="1" stop-color="#0c1429"/></linearGradient><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#33466f" opacity=".55"/></pattern></defs><rect width="480" height="270" fill="url(#g)"/><rect width="480" height="270" fill="url(#p)"/>
+<g class="s1" ><rect x="18" y="62" width="214" height="154" rx="9" fill="#1b2747" stroke="#7187bd" stroke-width="3"/><rect x="28" y="74" width="194" height="12" rx="3" fill="#ffb454" /><rect x="28.0" y="94.0" width="60.7" height="110.0" rx="4" fill="#6f9bff" /><rect x="94.7" y="94.0" width="60.7" height="110.0" rx="4" fill="#2fd39a" /><rect x="161.3" y="94.0" width="60.7" height="110.0" rx="4" fill="#b794f6" /><text x="125.0" y="244" font-size="17" text-anchor="middle" fill="#eef3ff" font-weight="600" >Desktop</text></g><g class="s2" ><rect x="258" y="82" width="108" height="134" rx="9" fill="#1b2747" stroke="#7187bd" stroke-width="3"/><rect x="268" y="94" width="88" height="12" rx="3" fill="#ffb454" /><rect x="268.0" y="114.0" width="41.0" height="42.0" rx="4" fill="#6f9bff" /><rect x="315.0" y="114.0" width="41.0" height="42.0" rx="4" fill="#2fd39a" /><rect x="268.0" y="162.0" width="41.0" height="42.0" rx="4" fill="#b794f6" /><text x="312.0" y="244" font-size="17" text-anchor="middle" fill="#eef3ff" font-weight="600" >Tablet</text></g><g class="s3" ><rect x="392" y="72" width="64" height="144" rx="9" fill="#1b2747" stroke="#7187bd" stroke-width="3"/><rect x="402" y="84" width="44" height="12" rx="3" fill="#ffb454" /><rect x="402.0" y="104.0" width="44.0" height="29.3" rx="4" fill="#6f9bff" /><rect x="402.0" y="139.3" width="44.0" height="29.3" rx="4" fill="#2fd39a" /><rect x="402.0" y="174.7" width="44.0" height="29.3" rx="4" fill="#b794f6" /><text x="424.0" y="244" font-size="17" text-anchor="middle" fill="#eef3ff" font-weight="600" >Phone</text></g>
+</svg>

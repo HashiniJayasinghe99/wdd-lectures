@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LO2 Session 01 | Web Design &amp; Development</title>
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<!-- data-root tells the shared code how to get back to the site's main folder -->
+<body data-root="../../" data-page="lecture">
+
+  <header id="site-header" class="site-header"></header>
+
+  <div class="container lecture-layout">
+
+    <!-- Filled in by js/lecture.js: progress wheel + contents list -->
+    <aside class="lecture-sidebar" id="lecture-sidebar" aria-label="Lecture contents"></aside>
+
+    <main class="lecture-main">
+      <div id="signin-banner"></div>
+
+      <!-- ============================================================
+           OVERVIEW (not tracked for progress)
+           ============================================================ -->
+      <section class="card lecture-hero" id="overview" data-toc="Overview">
+        <p class="eyebrow">LO2 &middot; Session 01</p>
+        <h1>Introduction to Web Development &amp; Technologies</h1>
+        <p class="muted">Web Design &amp; Development (Y/618/7419) &middot; Hashini Jayasinghe</p>
+
+        <h3>Learning outcomes of the module</h3>
+        <ul class="lo-list">
+          <li>LO1 Explain server technologies and management services associated with hosting and managing websites</li>
+          <li class="focus">LO2 Categorise website technologies, tools and software used to develop websites &larr; this session</li>
+          <li>LO3 Utilise website technologies, tools and techniques with good design principles to create a multipage website</li>
+          <li>LO4 Create and use a Test Plan to review the performance and design of a multipage website</li>
+        </ul>
+
+        <h3>Today's topics</h3>
+        <ul class="lo-list">
+          <li>What is web development?</li>
+          <li>Web development classifications</li>
+          <li>Who is a web developer?</li>
+          <li>Web development technologies and technology stacks</li>
+        </ul>
+
+        <h3>How this lecture works</h3>
+        <p>Move through the lecture one step at a time with the <strong>Previous</strong> and <strong>Next</strong> buttons
+          (or the left and right arrow keys).</p>
+        <div class="type-guide">
+          <div class="g-read"><span class="type-tag type-read">Theory</span><p>Stay on the step for a few seconds to earn <strong>2 points</strong>.</p></div>
+          <div class="g-activity"><span class="type-tag type-activity">Activity</span><p>Sort, code or finish a task to earn <strong>10 points</strong>.</p></div>
+          <div class="g-quiz"><span class="type-tag type-quiz">Quiz</span><p>Each correct answer earns <strong>5 points</strong>.</p></div>
+        </div>
+        <p class="muted">Sign in so your progress wheel and the leaderboard stay up to date.</p>
+      </section>
+
+      <!-- ============================================================
+           1. WHAT IS WEB DEVELOPMENT?
+           ============================================================ -->
+      <section class="card" id="what" data-toc="1. What is web development?" data-item="r_what" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>What is web development?</h2>
+        <p><strong>Web development is the process of creating, building and maintaining websites and web applications that run
+          on the internet or an intranet.</strong> An intranet is a private network, for example a staff-only site inside a company.</p>
+        <h3>What makes up a website?</h3>
+        <p>A website is more than what you see on the screen. A developer has to think about five parts:</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/website-parts.svg" width="480" height="270" loading="lazy"
+            alt="A website in the centre connected to five parts: layout, interaction, data, speed and security"></div>
+          <figcaption>One website, five parts working together.</figcaption>
+        </figure>
+        <div class="grid grid-3">
+          <div class="idea"><h3>Visual layout</h3><p>How the page looks: menus, text, images and colours.</p></div>
+          <div class="idea"><h3>User interaction</h3><p>What happens when a visitor clicks, types or scrolls.</p></div>
+          <div class="idea"><h3>Data handling</h3><p>Collecting, storing and showing information, such as orders.</p></div>
+          <div class="idea"><h3>Performance</h3><p>How quickly pages load and respond.</p></div>
+          <div class="idea"><h3>Security</h3><p>Protecting the site and its users' data.</p></div>
+        </div>
+        <div class="callout callout-tip">
+          <strong>Example: an online bookshop</strong>
+          <p>The book covers are the visual layout, the search box is user interaction, the list of orders is data handling, fast pages are performance, and a protected login is security.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           2. CLASSIFICATION
+           ============================================================ -->
+      <section class="card" id="classes" data-toc="2. Classification" data-item="r_classes" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Web development classification</h2>
+        <p>Websites can be grouped into three types. Moving from left to right, they become more interactive and more complex to build.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/website-types.svg" width="480" height="270" loading="lazy"
+            alt="Three panels: a static page, a dynamic page connected to a database, and a web application with live charts"></div>
+          <figcaption>Static pages stay the same, dynamic pages load stored data, and web applications update as you work.</figcaption>
+        </figure>
+        <div class="grid grid-3">
+          <div class="idea"><h3>Static websites</h3><p>Fixed content that is the same for all users. Written mainly using HTML and CSS.</p></div>
+          <div class="idea"><h3>Dynamic websites</h3><p>Content changes based on user input. Connected to databases and uses server-side languages.</p></div>
+          <div class="idea"><h3>Web applications</h3><p>Act like software applications. Highly interactive, with real-time data processing.</p></div>
+        </div>
+        <h3 style="margin-top:24px">Compare the three</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th></th><th>Static</th><th>Dynamic</th><th>Web application</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Content</strong></td><td>Fixed until a developer edits it</td><td>Changes with user input or stored data</td><td>Changes constantly as the user works</td></tr>
+              <tr><td><strong>Built with</strong></td><td>Mainly HTML and CSS</td><td>Front end + server-side language + database</td><td>Front end + back end + database, often with frameworks</td></tr>
+              <tr><td><strong>Examples</strong></td><td>A restaurant menu page, a simple portfolio</td><td>A news site, a blog with comments</td><td>Google Docs, online banking</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-note">
+          <strong>The lines can blur</strong>
+          <p>Many real sites mix the types. A shop can have a static "About us" page and a dynamic product list. Classify a site by its main purpose, and explain your reason.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 1: CLASSIFY THE WEBSITE
+           ============================================================ -->
+      <section class="card" id="act-classes" data-toc="Activity 1: Classify the website" data-item="a_classes" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 1</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Classify the website</h2>
+        <p>Read each description and decide which type of website it is.</p>
+        <div class="sorter" data-activity="a_classes"></div>
+      </section>
+
+      <!-- ============================================================
+           3. HOW THE WEB WORKS
+           ============================================================ -->
+      <section class="card" id="how" data-toc="3. How the web works" data-item="r_how" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>How the web works</h2>
+        <p>The web uses <strong>client-server architecture</strong>. The <strong>client</strong> is your browser. The
+          <strong>server</strong> is a computer that stores the website and waits for visitors. The client sends a
+          <strong>request</strong> and the server sends back a <strong>response</strong>.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/client-server.svg" width="480" height="270" loading="lazy"
+            alt="A laptop sends a request to a server and the server sends back a response"></div>
+          <figcaption>Every page you open is a request followed by a response.</figcaption>
+        </figure>
+        <div class="demo" id="web-demo">
+          <span class="demo-tag">Try it</span>
+          <p>Follow one page visit. Press <strong>Next step</strong>.</p>
+          <div class="demo-buttons">
+            <button type="button" class="btn btn-ghost btn-small" data-move="-1">Back</button>
+            <button type="button" class="btn btn-primary btn-small" data-move="1">Next step</button>
+          </div>
+          <div class="demo-stage">
+            <div class="flow">
+              <div class="flow-box" data-part="client"><strong>Client</strong><small>your browser</small></div>
+              <div class="flow-box" data-part="server"><strong>Server</strong><small>stores the website</small></div>
+              <div class="flow-box" data-part="database"><strong>Database</strong><small>stores the data</small></div>
+            </div>
+          </div>
+          <p class="demo-caption" aria-live="polite"></p>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Client</strong></td><td>The device or browser that asks for a page</td></tr>
+              <tr><td><strong>Server</strong></td><td>The computer that receives the request and answers it</td></tr>
+              <tr><td><strong>Request</strong></td><td>The message from client to server, for example "send me the home page"</td></tr>
+              <tr><td><strong>Response</strong></td><td>The answer from server to client, for example an HTML page</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           4. WEB DEVELOPERS
+           ============================================================ -->
+      <section class="card" id="roles" data-toc="4. Web developers" data-item="r_roles" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Who is a web developer?</h2>
+        <p>A web developer builds websites and keeps them working. The role includes:</p>
+        <ul>
+          <li><strong>Designing the structure</strong> of websites</li>
+          <li><strong>Writing code for interaction</strong>, so pages respond to the user</li>
+          <li><strong>Connecting websites to databases</strong></li>
+          <li><strong>Maintaining and updating</strong> websites after they go live</li>
+        </ul>
+        <h3>Types of web developers</h3>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/images/developer-types.webp" width="1000" height="850" loading="lazy"
+            alt="Three illustrated developers labelled front-end developer, back-end developer and full-stack developer"></div>
+          <figcaption>Three types of web developer.</figcaption>
+        </figure>
+        <div class="grid grid-3">
+          <div class="idea"><h3>Front-end developer</h3><p>Crafts the user experience: everything the visitor sees and uses in the browser.</p></div>
+          <div class="idea"><h3>Back-end developer</h3><p>Builds the foundation: server code, databases and security that visitors do not see.</p></div>
+          <div class="idea"><h3>Full-stack developer</h3><p>Bridges the whole picture: works on both the front end and the back end.</p></div>
+        </div>
+        <div class="callout">
+          <strong>Think of a restaurant</strong>
+          <p>The front-end developer looks after the dining room, the back-end developer runs the kitchen, and the full-stack developer can do both.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 2: WHO DOES THIS JOB?
+           ============================================================ -->
+      <section class="card" id="act-roles" data-toc="Activity 2: Who does this job?" data-item="a_roles" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 2</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Who does this job?</h2>
+        <p>A company is building a new online shop. Decide which developer each task needs.</p>
+        <div class="sorter" data-activity="a_roles"></div>
+      </section>
+
+      <!-- ============================================================
+           5. TECHNOLOGIES
+           ============================================================ -->
+      <section class="card" id="tech" data-toc="5. Technologies" data-item="r_tech" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Web development technologies</h2>
+        <p>Web technologies fall into three categories. Being able to put a technology in the right category is the heart of LO2.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Category</th><th>What it does</th><th>Examples</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Front-end technologies</strong></td><td>Run in the browser and create what the user sees</td><td>HTML, CSS, JavaScript</td></tr>
+              <tr><td><strong>Back-end technologies</strong></td><td>Run on the server and process requests</td><td>PHP, Python, Java</td></tr>
+              <tr><td><strong>Databases</strong></td><td>Store and organise the data</td><td>MySQL, PostgreSQL, MongoDB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:24px">The front-end three</h3>
+        <div class="grid grid-3">
+          <div class="idea"><h3>HTML</h3><p>The structure and content of the page.</p></div>
+          <div class="idea"><h3>CSS</h3><p>The colours, fonts and layout.</p></div>
+          <div class="idea"><h3>JavaScript</h3><p>The behaviour, such as reacting to a click.</p></div>
+        </div>
+        <h3 style="margin-top:24px">Two kinds of database</h3>
+        <ul>
+          <li><strong>Relational:</strong> MySQL and PostgreSQL keep data in tables with rows and columns.</li>
+          <li><strong>Document (NoSQL):</strong> MongoDB keeps data in flexible documents that look similar to JSON.</li>
+        </ul>
+        <div class="callout callout-note">
+          <strong>Java is not JavaScript</strong>
+          <p>The names are similar but they are different languages. Java is used here as a back-end language. JavaScript is the language of the browser.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 3: SORT THE TECHNOLOGIES
+           ============================================================ -->
+      <section class="card" id="act-tech" data-toc="Activity 3: Sort the technologies" data-item="a_tech" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 3</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Sort the technologies</h2>
+        <p>Put every technology into its correct category.</p>
+        <div class="sorter" data-activity="a_tech"></div>
+      </section>
+
+      <!-- ============================================================
+           6. TECHNOLOGY STACKS
+           ============================================================ -->
+      <section class="card" id="stack" data-toc="6. Technology stacks" data-item="r_stack" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Technology stacks</h2>
+        <p><strong>A technology stack is a combination of tools used together</strong> to build and run a website. Two well-known stacks are MEAN and LAMP. Each name is made from the first letters of its tools.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/tech-stacks.svg" width="480" height="270" loading="lazy"
+            alt="The MEAN stack: MongoDB, Express.js, Angular and Node.js, beside the LAMP stack: Linux, Apache, MySQL and PHP"></div>
+          <figcaption>Read each stack from the bottom to the top to spell its name.</figcaption>
+        </figure>
+        <div class="grid grid-2">
+          <div>
+            <h3>MEAN</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Tool</th><th>Job</th></tr></thead>
+            <tbody>
+              <tr><td><strong><u>M</u>ongoDB</strong></td><td>Database</td></tr>
+              <tr><td><strong><u>E</u>xpress.js</strong></td><td>Back-end framework</td></tr>
+              <tr><td><strong><u>A</u>ngular</strong></td><td>Front-end framework</td></tr>
+              <tr><td><strong><u>N</u>ode.js</strong></td><td>Runs JavaScript on the server</td></tr>
+            </tbody>
+          </table>
+        </div>
+          </div>
+          <div>
+            <h3>LAMP</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Tool</th><th>Job</th></tr></thead>
+            <tbody>
+              <tr><td><strong><u>L</u>inux</strong></td><td>Operating system</td></tr>
+              <tr><td><strong><u>A</u>pache</strong></td><td>Web server</td></tr>
+              <tr><td><strong><u>M</u>ySQL</strong></td><td>Database</td></tr>
+              <tr><td><strong><u>P</u>HP</strong></td><td>Back-end language</td></tr>
+            </tbody>
+          </table>
+        </div>
+          </div>
+        </div>
+        <h3 style="margin-top:24px">What is the main difference?</h3>
+        <ul>
+          <li><strong>MEAN</strong> uses JavaScript for both the front end and the back end, so a team can work in one language.</li>
+          <li><strong>LAMP</strong> uses PHP on the server. It has been used for many years and suits content sites such as WordPress.</li>
+        </ul>
+        <div class="callout callout-note">
+          <strong>AngularJS or Angular?</strong>
+          <p>The slide shows AngularJS, the original version. It is no longer supported, so new projects use its replacement, called simply Angular.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 4: MEAN OR LAMP?
+           ============================================================ -->
+      <section class="card" id="act-stack" data-toc="Activity 4: MEAN or LAMP?" data-item="a_stack" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 4</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>MEAN or LAMP?</h2>
+        <p>Decide which stack each tool or description belongs to.</p>
+        <div class="sorter" data-activity="a_stack"></div>
+      </section>
+
+      <!-- ============================================================
+           QUIZ
+           ============================================================ -->
+      <section class="card" id="quiz-section" data-toc="Quiz" data-item="quiz" data-type="quiz">
+        <div class="section-label"><span class="type-tag type-quiz">Quiz</span><span class="type-hint">Test yourself</span><span class="points-tag">up to 50 points</span></div>
+        <h2>Check your understanding</h2>
+        <div id="quiz"></div>
+      </section>
+
+      <!-- ============================================================
+           SUMMARY (NOT TRACKED)
+           ============================================================ -->
+      <section class="card" id="summary" data-toc="Summary">
+        <h2>Summary</h2>
+        <ul>
+          <li>Web development is creating, building and maintaining websites and web applications.</li>
+          <li>Websites can be static, dynamic or web applications.</li>
+          <li>The client sends a request and the server sends back a response.</li>
+          <li>Developers can be front-end, back-end or full-stack.</li>
+          <li>Technologies are grouped as front end, back end and databases.</li>
+          <li>A technology stack, such as MEAN or LAMP, is a set of tools used together.</li>
+        </ul>
+        <div class="callout callout-tip">
+          <strong>Before the next session</strong>
+          <p>Choose three websites you use often. For each one, write down its type (static, dynamic or web application) and one reason for your choice.</p>
+        </div>
+        <p><a class="btn btn-primary" href="../../leaderboard.html">See the leaderboard</a>
+          <a class="btn btn-ghost" href="../../index.html">Back to all lectures</a></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="session-01.js"></script>
+</body>
+</html>

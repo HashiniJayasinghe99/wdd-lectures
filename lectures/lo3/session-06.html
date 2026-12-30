@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Session 06 | Web Design &amp; Development</title>
+  <script src="../../js/theme.js"></script>
   <link rel="stylesheet" href="../../css/style.css">
 </head>
 <!-- data-root tells the shared code how to get back to the site's main folder -->
@@ -487,6 +488,11 @@ if (form) {
         <h2>Publish with GitHub Pages</h2>
         <p><strong>GitHub</strong> stores your Git projects online. <strong>GitHub Pages</strong> turns a repository into a live website, for free.
           This works because your site is <em>static</em>: just HTML, CSS, JavaScript and images.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/deploy.svg" width="480" height="270" loading="lazy"
+            alt="Code is pushed from a laptop to GitHub and published as a live website"></div>
+          <figcaption>The journey from your laptop to a live website.</figcaption>
+        </figure>
 
         <ol class="steps-list">
           <li><div><strong>Create a GitHub account</strong>Sign up at github.com. Pick a professional username, because it appears in your web address.</div></li>
@@ -556,6 +562,11 @@ git push</code></pre>
         <h2>Connect Firebase</h2>
         <p>A static site cannot store data by itself. <strong>Firebase Firestore</strong> is an online database that your JavaScript can talk to directly.
           In this guide your contact form will <strong>save each message</strong> in Firestore. (This lecture website uses the same idea to store your points.)</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/save-data.svg" width="480" height="270" loading="lazy"
+            alt="A contact form sends messages to Firestore, where each one is saved as a document"></div>
+          <figcaption>Each message becomes one document in the database.</figcaption>
+        </figure>
 
         <h3>Part A: Create the database</h3>
         <ol class="steps-list">

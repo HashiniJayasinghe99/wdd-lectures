@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LO2 Session 03 | Web Design &amp; Development</title>
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<!-- data-root tells the shared code how to get back to the site's main folder -->
+<body data-root="../../" data-page="lecture">
+
+  <header id="site-header" class="site-header"></header>
+
+  <div class="container lecture-layout">
+
+    <!-- Filled in by js/lecture.js: progress wheel + contents list -->
+    <aside class="lecture-sidebar" id="lecture-sidebar" aria-label="Lecture contents"></aside>
+
+    <main class="lecture-main">
+      <div id="signin-banner"></div>
+
+      <!-- ============================================================
+           OVERVIEW (not tracked for progress)
+           ============================================================ -->
+      <section class="card lecture-hero" id="overview" data-toc="Overview">
+        <p class="eyebrow">LO2 &middot; Session 03</p>
+        <h1>Website Builders vs Custom&#8209;Built Websites</h1>
+        <p class="muted">Web Design &amp; Development (Y/618/7419) &middot; Hashini Jayasinghe</p>
+
+        <h3>Learning outcomes of the module</h3>
+        <ul class="lo-list">
+          <li>LO1 Explain server technologies and management services associated with hosting and managing websites</li>
+          <li class="focus">LO2 Categorise website technologies, tools and software used to develop websites &larr; this session</li>
+          <li>LO3 Utilise website technologies, tools and techniques with good design principles to create a multipage website</li>
+          <li>LO4 Create and use a Test Plan to review the performance and design of a multipage website</li>
+        </ul>
+
+        <h3>Today's topics</h3>
+        <ul class="lo-list">
+          <li>Website builders: what they are and how they work</li>
+          <li>Custom-built websites</li>
+          <li>Advantages and limitations of each</li>
+          <li>How to choose the right approach</li>
+        </ul>
+
+        <h3>How this lecture works</h3>
+        <p>Move through the lecture one step at a time with the <strong>Previous</strong> and <strong>Next</strong> buttons
+          (or the left and right arrow keys).</p>
+        <div class="type-guide">
+          <div class="g-read"><span class="type-tag type-read">Theory</span><p>Stay on the step for a few seconds to earn <strong>2 points</strong>.</p></div>
+          <div class="g-activity"><span class="type-tag type-activity">Activity</span><p>Sort, code or finish a task to earn <strong>10 points</strong>.</p></div>
+          <div class="g-quiz"><span class="type-tag type-quiz">Quiz</span><p>Each correct answer earns <strong>5 points</strong>.</p></div>
+        </div>
+        <p class="muted">Sign in so your progress wheel and the leaderboard stay up to date.</p>
+      </section>
+
+      <!-- ============================================================
+           1. WHAT ARE WEBSITE BUILDERS?
+           ============================================================ -->
+      <section class="card" id="builders" data-toc="1. What are website builders?" data-item="r_builders" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>What are website builders?</h2>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/images/builder-vs-custom.webp" width="1000" height="681" loading="lazy"
+            alt="Two people creating websites: one uses a website builder with templates, the other writes code for a custom-built website"></div>
+          <figcaption>Two ways to get a website. This session compares them.</figcaption>
+        </figure>
+        <p><strong>Website builders are online platforms that allow users to create websites without coding.</strong> They use:</p>
+        <div class="grid grid-3">
+          <div class="idea"><h3>Drag-and-drop tools</h3><p>Move text, images and buttons into place with the mouse.</p></div>
+          <div class="idea"><h3>Ready-made templates</h3><p>Start from a finished design and change it.</p></div>
+          <div class="idea"><h3>Built-in hosting</h3><p>The site is stored and served by the same company.</p></div>
+        </div>
+        <h3 style="margin-top:24px">How do they work?</h3>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/builder-steps.svg" width="480" height="270" loading="lazy"
+            alt="An image block is dragged into a website template and then published"></div>
+          <figcaption>Drag a block into place, then publish.</figcaption>
+        </figure>
+        <ol class="steps-list">
+          <li><div><strong>Select a template</strong>Choose a design that suits the business.</div></li>
+          <li><div><strong>Edit the text, images and layout</strong>Replace the sample content with your own.</div></li>
+          <li><div><strong>Publish the website</strong>Press one button and the site is live.</div></li>
+        </ol>
+        <div class="callout">
+          <strong>The platform does the rest</strong>
+          <p>Design tools, hosting and platform security are all managed by the builder. The owner still has to use strong passwords and keep the content up to date.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           2. POPULAR BUILDERS
+           ============================================================ -->
+      <section class="card" id="popular" data-toc="2. Popular builders" data-item="r_popular" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Popular website builders</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Tool</th><th>Common use</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Wix</strong></td><td>Personal and small business sites</td><td>A local hair salon</td></tr>
+              <tr><td><strong>WordPress.com</strong></td><td>Blogs and content sites</td><td>A travel blog</td></tr>
+              <tr><td><strong>Squarespace</strong></td><td>Portfolios and creative sites</td><td>A photographer's portfolio</td></tr>
+              <tr><td><strong>Shopify</strong></td><td>E-commerce stores</td><td>An online clothes shop</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-note">
+          <strong>WordPress.com or WordPress.org?</strong>
+          <p><strong>WordPress.com</strong> is a hosted service, so it works like a builder. <strong>WordPress.org</strong> gives you free software that you install on your own hosting, which means more control and more responsibility.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 1: MATCH THE BUILDER
+           ============================================================ -->
+      <section class="card" id="act-popular" data-toc="Activity 1: Match the builder" data-item="a_popular" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 1</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Match the builder</h2>
+        <p>Choose the builder that best matches each client, using the common uses in the table.</p>
+        <div class="sorter" data-activity="a_popular"></div>
+      </section>
+
+      <!-- ============================================================
+           3. BUILDERS: PROS AND CONS
+           ============================================================ -->
+      <section class="card" id="proscons" data-toc="3. Builders: pros and cons" data-item="r_proscons" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>Advantages and limitations of website builders</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Advantage</th><th>What it means</th></tr></thead>
+            <tbody>
+              <tr><td><strong>No coding required</strong></td><td>Anyone can make a site</td></tr>
+              <tr><td><strong>Fast website creation</strong></td><td>A simple site can be ready in a short time</td></tr>
+              <tr><td><strong>Lower cost</strong></td><td>A regular fee instead of paying a development team</td></tr>
+              <tr><td><strong>Hosting and security included</strong></td><td>Fewer technical jobs for the owner</td></tr>
+              <tr><td><strong>Beginner-friendly</strong></td><td>Visual editing with guides and support</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:24px">Limitations</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Limitation</th><th>What it means</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Limited customisation</strong></td><td>You can only change what the platform allows</td></tr>
+              <tr><td><strong>Not suitable for complex systems</strong></td><td>Hard to build something like a hospital system</td></tr>
+              <tr><td><strong>Platform dependency</strong></td><td>It can be difficult to move your site to another company</td></tr>
+              <tr><td><strong>Performance limitations</strong></td><td>Extra code from the platform can slow pages, and you cannot tune the server</td></tr>
+              <tr><td><strong>Limited control over the back end</strong></td><td>You usually cannot change the server or database</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           4. CUSTOM-BUILT WEBSITES
+           ============================================================ -->
+      <section class="card" id="custom" data-toc="4. Custom-built websites" data-item="r_custom" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>What is a custom&#8209;built website?</h2>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/figures/backend-steps.svg" width="480" height="270" loading="lazy"
+            alt="Four steps in a loop: receive, validate, database, respond"></div>
+          <figcaption>In a custom-built website, your team writes the code for every one of these steps.</figcaption>
+        </figure>
+        <p><strong>A custom-built website is developed from scratch using programming languages.</strong> It involves:</p>
+        <div class="grid grid-3">
+          <div class="idea"><h3>Front-end development</h3><p>HTML, CSS, JavaScript and frameworks such as React.</p></div>
+          <div class="idea"><h3>Back-end development</h3><p>Server code in PHP, Python, Java or Node.js.</p></div>
+          <div class="idea"><h3>Database integration</h3><p>Storing data in MySQL, PostgreSQL or MongoDB.</p></div>
+        </div>
+        <div class="grid grid-2" style="margin-top:24px">
+          <div class="idea"><h3>Advantages</h3>
+            <ul>
+              <li>Full control over design and functionality</li>
+              <li>Highly scalable</li>
+              <li>Strong security options</li>
+              <li>Can handle complex features</li>
+              <li>High performance</li>
+            </ul></div>
+          <div class="idea"><h3>Limitations</h3>
+            <ul>
+              <li>Higher development cost</li>
+              <li>Takes more time</li>
+              <li>Requires skilled developers</li>
+              <li>You are responsible for maintenance</li>
+            </ul></div>
+        </div>
+        <div class="callout callout-note">
+          <strong>"Can be", not "always is"</strong>
+          <p>A custom site is only fast, secure and scalable if it is built well and kept up to date. Scalable means it can grow to handle more users, data and features.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 2: BUILDER OR CUSTOM?
+           ============================================================ -->
+      <section class="card" id="act-compare" data-toc="Activity 2: Builder or custom?" data-item="a_compare" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 2</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Builder or custom&#8209;built?</h2>
+        <p>Which approach does each statement describe?</p>
+        <div class="sorter" data-activity="a_compare"></div>
+      </section>
+
+      <!-- ============================================================
+           5. CHOOSING AN APPROACH
+           ============================================================ -->
+      <section class="card" id="choose" data-toc="5. Choosing an approach" data-item="r_choose" data-type="read">
+        <div class="section-label"><span class="type-tag type-read">Theory</span><span class="type-hint">Read and learn</span><span class="points-tag">+2 points</span></div>
+        <h2>How to choose the right approach</h2>
+        <p>Neither approach is always better. The right choice depends on what the client needs.</p>
+        <figure class="figure">
+          <div class="figure-frame"><img src="../../assets/images/decision-tree.webp" width="830" height="719" loading="lazy"
+            alt="A decision tree with branches for budget, complexity, future growth, required features and security level"></div>
+          <figcaption>Five factors to consider before you decide.</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Factor</th><th>A builder may suit when...</th><th>Custom may suit when...</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Budget</strong></td><td>Money is limited</td><td>There is money for a development team</td></tr>
+              <tr><td><strong>Complexity</strong></td><td>The site has a few simple pages</td><td>The site has special rules or processes</td></tr>
+              <tr><td><strong>Future growth</strong></td><td>The site will stay small</td><td>Many more users or features are expected</td></tr>
+              <tr><td><strong>Required features</strong></td><td>Standard features are enough</td><td>Unique features are needed</td></tr>
+              <tr><td><strong>Security level</strong></td><td>Standard protection is enough</td><td>Sensitive data needs specific controls</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="demo" id="choose-demo">
+          <span class="demo-tag">Try it</span>
+          <p>Think of a client and answer the five questions.</p>
+          <div class="demo-stage">
+            <label><input type="checkbox"> There is a budget for a development team</label>
+            <label><input type="checkbox"> The site needs complex processes</label>
+            <label><input type="checkbox"> A lot of growth is expected</label>
+            <label><input type="checkbox"> Unique features are needed</label>
+            <label><input type="checkbox"> Sensitive data needs special protection</label>
+          </div>
+          <p class="demo-caption" aria-live="polite"></p>
+        </div>
+        <div class="callout callout-note">
+          <strong>This is a guide, not a rule</strong>
+          <p>One factor can outweigh the others. A small clinic with a low budget still has to protect patient data.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 3: ADVISE THE CLIENT
+           ============================================================ -->
+      <section class="card" id="act-choose" data-toc="Activity 3: Advise the client" data-item="a_choose" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 3</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Advise the client</h2>
+        <p>You are a web consultant. Recommend an approach for each client.</p>
+        <div class="sorter" data-activity="a_choose"></div>
+      </section>
+
+      <!-- ============================================================
+           ACTIVITY 4: WRITE A RECOMMENDATION
+           ============================================================ -->
+      <section class="card" id="act-recommend" data-toc="Activity 4: Write a recommendation" data-item="a_recommend" data-type="activity">
+        <div class="section-label"><span class="type-tag type-activity">Activity 4</span><span class="type-hint">Do it yourself</span><span class="points-tag">+10 points</span></div>
+        <h2>Write a recommendation</h2>
+        <p>In a Word or Google document, write about 200 words advising this client:</p>
+        <div class="callout">
+          <strong>The client</strong>
+          <p>Green Leaf is a small plant shop in Kandy with two staff and a limited budget. They want to show their plants and take orders online now. In two years they hope to have five branches and a loyalty points system.</p>
+        </div>
+        <p>There is no single right answer. What matters is a clear choice with good reasons.</p>
+        <div class="task-checklist" data-activity="a_recommend">
+          <label><input type="checkbox"> I recommended a website builder, a custom-built website, or one now and the other later</label>
+          <label><input type="checkbox"> I named the specific tool or technologies I would use</label>
+          <label><input type="checkbox"> I discussed at least three factors: budget, complexity, growth, features or security</label>
+          <label><input type="checkbox"> I explained one limitation of my choice</label>
+          <label><input type="checkbox"> I compared it with the other approach and gave a final reason</label>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-success task-done">Mark task as done</button>
+            <span class="lab-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           QUIZ
+           ============================================================ -->
+      <section class="card" id="quiz-section" data-toc="Quiz" data-item="quiz" data-type="quiz">
+        <div class="section-label"><span class="type-tag type-quiz">Quiz</span><span class="type-hint">Test yourself</span><span class="points-tag">up to 50 points</span></div>
+        <h2>Check your understanding</h2>
+        <div id="quiz"></div>
+      </section>
+
+      <!-- ============================================================
+           SUMMARY (NOT TRACKED)
+           ============================================================ -->
+      <section class="card" id="summary" data-toc="Summary">
+        <h2>Summary</h2>
+        <ul>
+          <li>Website builders create sites without coding, using templates, drag-and-drop tools and built-in hosting.</li>
+          <li>Wix, WordPress.com, Squarespace and Shopify each suit different kinds of site.</li>
+          <li>Builders are quick, cheaper and beginner-friendly, but limit customisation and control.</li>
+          <li>Custom-built sites give full control and can scale, but need more money, time and skill.</li>
+          <li>Choose by budget, complexity, future growth, required features and security level.</li>
+        </ul>
+        <div class="callout callout-tip">
+          <strong>You have finished the LO2 sessions</strong>
+          <p>Keep your technology table from Session 02 and your Green Leaf recommendation. Both are useful practice for explaining and comparing technologies in your assignment.</p>
+        </div>
+        <p><a class="btn btn-primary" href="../../leaderboard.html">See the leaderboard</a>
+          <a class="btn btn-ghost" href="../../index.html">Back to all lectures</a></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="session-03.js"></script>
+</body>
+</html>
